@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danish Suite | Integrated Workspace</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .active-tab {
+            background-color: #1e293b;
+            color: #38bdf8;
+            border-left: 4px solid #38bdf8;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-slate-900 border-b border-slate-800 px-6 py-4 flex flex-wrap justify-between items-center shadow-lg sticky top-0 z-50">
+        <div class="flex items-center space-x-3">
+            <div class="bg-blue-600 text-white p-2 rounded-lg font-bold">DS</div>
+            <div>
+                <h1 class="font-bold text-lg leading-none text-white">Danish Suite</h1>
+                <span class="text-xs text-slate-400">Personal Workspace & Web Portal</span>
+            </div>
+        </div>
+        <div class="flex items-center space-x-4 mt-2 sm:mt-0">
+            <span class="flex items-center text-xs text-emerald-400 bg-emerald-950/60 border border-emerald-800 px-3 py-1 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 mr-2 animate-pulse"></span> Firebase & System Online
+            </span>
+            <div class="text-right text-xs text-slate-400">
+                <div id="liveClock" class="font-mono text-slate-200"></div>
+                <div>Ahmad Puri Hub</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="flex flex-1 flex-col md:flex-row">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="w-full md:w-64 bg-slate-900 border-r border-slate-800 p-4 shrink-0">
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4 px-3">Applications</div>
+            <nav class="space-y-1">
+                <button onclick="switchTab('lab')" id="tab-lab" class="active-tab w-full flex items-center space-x-3 px-3 py-3 rounded-lg text-sm font-medium transition hover:bg-slate-800">
+                    <i data-lucide="activity"></i>
+                    <span>Danish Lab & Medical</span>
+                </button>
+                <button onclick="switchTab('gupshup')" id="tab-gupshup" class="w-full flex items-center space-x-3 px-3 py-3 rounded-lg text-sm font-medium text-slate-400 transition hover:bg-slate-800 hover:text-slate-100">
+                    <i data-lucide="message-square"></i>
+                    <span>GupShup Social & Call</span>
+                </button>
+                <button onclick="switchTab('it')" id="tab-it" class="w-full flex items-center space-x-3 px-3 py-3 rounded-lg text-sm font-medium text-slate-400 transition hover:bg-slate-800 hover:text-slate-100">
+                    <i data-lucide="server"></i>
+                    <span>IT & PBX Maintenance</span>
+                </button>
+            </nav>
+
+            <div class="mt-8 border-t border-slate-800 pt-4">
+                <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2 px-3">System Quick Info</div>
+                <div class="bg-slate-950 p-3 rounded-lg border border-slate-800/80 space-y-2 text-xs">
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Deployment:</span>
+                        <span class="text-slate-200">GitHub Pages</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Desktop Target:</span>
+                        <span class="text-slate-200">Win32 Ready</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">DB Integration:</span>
+                        <span class="text-emerald-400">Firestore</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Dynamic Main Content Area -->
+        <main class="flex-1 p-6 bg-slate-950 overflow-y-auto">
+            
+            <!-- SECTION 1: Danish Lab & Medical Store -->
+            <section id="sec-lab" class="space-y-6">
+                <div class="flex flex-wrap justify-between items-center gap-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i data-lucide="test-tube" class="text-blue-400"></i> Danish Lab & Medical Portal
+                        </h2>
+                        <p class="text-xs text-slate-400">Clinical diagnostic records, billing, and patient manager.</p>
+                    </div>
+                    <button onclick="addPatientModal()" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition shadow">
+                        <i data-lucide="plus"></i> New Patient Entry
+                    </button>
+                </div>
+
+                <!-- Metrics Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl">
+                        <div class="text-xs text-slate-400">Today's Tests</div>
+                        <div class="text-2xl font-bold text-white mt-1">18</div>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl">
+                        <div class="text-xs text-slate-400">Pending Reports</div>
+                        <div class="text-2xl font-bold text-amber-400 mt-1">3</div>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl">
+                        <div class="text-xs text-slate-400">Revenue (Today)</div>
+                        <div class="text-2xl font-bold text-emerald-400 mt-1">PKR 14,500</div>
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-lg">
+                    <div class="p-4 border-b border-slate-800 flex justify-between items-center">
+                        <h3 class="font-semibold text-sm">Recent Patients</h3>
+                        <input type="text" id="patientSearch" onkeyup="filterPatients()" placeholder="Search patient..." class="bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-lg text-xs focus:outline-none focus:border-blue-500 text-slate-200">
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-300" id="patientTable">
+                            <thead class="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider">
+                                <tr>
+                                    <th class="p-3">ID</th>
+                                    <th class="p-3">Patient Name</th>
+                                    <th class="p-3">Test Type</th>
+                                    <th class="p-3">Status</th>
+                                    <th class="p-3">Amount</th>
+                                    <th class="p-3">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800">
+                                <tr>
+                                    <td class="p-3 font-mono text-slate-400">#DL-104</td>
+                                    <td class="p-3 font-medium text-white">Ali Raza</td>
+                                    <td class="p-3">Complete Blood Count (CBC)</td>
+                                    <td class="p-3"><span class="bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded border border-emerald-800">Completed</span></td>
+                                    <td class="p-3">PKR 1,200</td>
+                                    <td class="p-3"><button class="text-blue-400 hover:underline">Print Slip</button></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-mono text-slate-400">#DL-105</td>
+                                    <td class="p-3 font-medium text-white">Usman Tariq</td>
+                                    <td class="p-3">Blood Sugar Random</td>
+                                    <td class="p-3"><span class="bg-amber-950 text-amber-400 px-2 py-0.5 rounded border border-amber-800">Processing</span></td>
+                                    <td class="p-3">PKR 300</td>
+                                    <td class="p-3"><button class="text-blue-400 hover:underline">Edit</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: GupShup Social & Calling Hub -->
+            <section id="sec-gupshup" class="space-y-6 hidden">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i data-lucide="message-square" class="text-emerald-400"></i> GupShup Social Platform
+                        </h2>
+                        <p class="text-xs text-slate-400">Real-time media feed & WebRTC Voice/Video calling engine.</p>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button onclick="startCall('voice')" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1 transition">
+                            <i data-lucide="phone"></i> Start Voice Call
+                        </button>
+                        <button onclick="startCall('video')" class="bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1 transition">
+                            <i data-lucide="video"></i> Start Video Call
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Feed Column -->
+                    <div class="lg:col-span-2 space-y-4">
+                        <!-- Post Publisher -->
+                        <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl space-y-3">
+                            <textarea id="postInput" rows="2" placeholder="What's on your mind? Share update, picture, or video..." class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-xs focus:outline-none focus:border-emerald-500 text-slate-200 resize-none"></textarea>
+                            <div class="flex justify-between items-center pt-2 border-t border-slate-800">
+                                <div class="flex space-x-2 text-slate-400 text-xs">
+                                    <button class="flex items-center gap-1 hover:text-slate-200"><i data-lucide="image" class="w-4 h-4"></i> Photo/Video</button>
+                                </div>
+                                <button onclick="addPost()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-1.5 rounded-lg text-xs font-medium transition">Post Update</button>
+                            </div>
+                        </div>
+
+                        <!-- Posts Container -->
+                        <div id="postsFeed" class="space-y-4">
+                            <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl space-y-3">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-full bg-emerald-700 flex items-center justify-center font-bold text-xs">MD</div>
+                                    <div>
+                                        <div class="text-xs font-bold text-white">Muhammad Danish</div>
+                                        <div class="text-[10px] text-slate-400">Posted 2 hours ago</div>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-slate-300">GupShup platform web version is live! Added WebRTC endpoints and Firebase cloud sync.</p>
+                                <div class="pt-2 border-t border-slate-800/60 flex space-x-4 text-xs text-slate-400">
+                                    <button class="hover:text-emerald-400 flex items-center gap-1"><i data-lucide="thumbs-up" class="w-3.5 h-3.5"></i> Like</button>
+                                    <button class="hover:text-emerald-400 flex items-center gap-1"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Comment</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Call & Active Users Panel -->
+                    <div class="space-y-4">
+                        <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl space-y-3">
+                            <h3 class="text-xs font-bold uppercase text-slate-400 tracking-wider">WebRTC Active Peer</h3>
+                            <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 text-center space-y-2">
+                                <div class="w-12 h-12 bg-slate-800 rounded-full mx-auto flex items-center justify-center text-slate-400">
+                                    <i data-lucide="user-x"></i>
+                                </div>
+                                <div class="text-xs text-slate-400" id="callStatus">No active call session</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: IT & PBX Maintenance Tasksheet -->
+            <section id="sec-it" class="space-y-6 hidden">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i data-lucide="server" class="text-indigo-400"></i> IT Infrastructure & PBX Management
+                        </h2>
+                        <p class="text-xs text-slate-400">Network deployment, PBX extensions, wiring logs, and school IT tasks.</p>
+                    </div>
+                    <button onclick="addTaskModal()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1 transition">
+                        <i data-lucide="plus-circle"></i> Log IT Task
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Network Status -->
+                    <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl space-y-3">
+                        <h3 class="text-xs font-bold uppercase text-slate-400 tracking-wider">PBX & Network Status</h3>
+                        <div class="space-y-2 text-xs">
+                            <div class="flex justify-between items-center p-2 bg-slate-950 rounded border border-slate-800">
+                                <span>Main PBX Server (Primary)</span>
+                                <span class="text-emerald-400 font-mono">ONLINE (Ext 100-150)</span>
+                            </div>
+                            <div class="flex justify-between items-center p-2 bg-slate-950 rounded border border-slate-800">
+                                <span>Secondary PBX System</span>
+                                <span class="text-emerald-400 font-mono">ONLINE (Ext 200-220)</span>
+                            </div>
+                            <div class="flex justify-between items-center p-2 bg-slate-950 rounded border border-slate-800">
+                                <span>CCTV Security Camera Wiring</span>
+                                <span class="text-emerald-400 font-mono">CAT6 Verified</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Task List -->
+                    <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl space-y-3">
+                        <h3 class="text-xs font-bold uppercase text-slate-400 tracking-wider">Recent System Logs</h3>
+                        <ul class="space-y-2 text-xs" id="itTaskList">
+                            <li class="p-2 bg-slate-950 rounded border border-slate-800 flex justify-between">
+                                <span>CAT6 wiring replacement & PBX Config</span>
+                                <span class="text-slate-500">Completed</span>
+                            </li>
+                            <li class="p-2 bg-slate-950 rounded border border-slate-800 flex justify-between">
+                                <span>School Office OS Re-installation</span>
+                                <span class="text-slate-500">Completed</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // Tab Switcher
+        function switchTab(tabId) {
+            ['lab', 'gupshup', 'it'].forEach(id => {
+                document.getElementById('sec-' + id).classList.add('hidden');
+                document.getElementById('tab-' + id).classList.remove('active-tab');
+                document.getElementById('tab-' + id).classList.add('text-slate-400');
+            });
+
+            document.getElementById('sec-' + tabId).classList.remove('hidden');
+            document.getElementById('tab-' + tabId).classList.add('active-tab');
+            document.getElementById('tab-' + tabId).classList.remove('text-slate-400');
+        }
+
+        // Clock Update
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('liveClock').innerText = now.toLocaleTimeString() + ' | ' + now.toLocaleDateString();
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // GupShup Add Post
+        function addPost() {
+            const text = document.getElementById('postInput').value.trim();
+            if(!text) return;
+            const feed = document.getElementById('postsFeed');
+            const newPost = `
+                <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl space-y-3">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 rounded-full bg-emerald-700 flex items-center justify-center font-bold text-xs">MD</div>
+                        <div>
+                            <div class="text-xs font-bold text-white">Muhammad Danish</div>
+                            <div class="text-[10px] text-slate-400">Just now</div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-300">${text}</p>
+                </div>
+            `;
+            feed.innerHTML = newPost + feed.innerHTML;
+            document.getElementById('postInput').value = '';
+        }
+
+        // WebRTC Call Simulation
+        function startCall(type) {
+            const status = document.getElementById('callStatus');
+            status.innerText = `Connecting WebRTC ${type.toUpperCase()} call...`;
+            status.className = "text-xs text-emerald-400 animate-pulse";
+            setTimeout(() => {
+                status.innerText = `Active ${type.toUpperCase()} Call Session (Peer Connected)`;
+                status.className = "text-xs text-emerald-400 font-bold";
+            }, 1500);
+        }
+
+        // Patient Search Filter
+        function filterPatients() {
+            const val = document.getElementById('patientSearch').value.toLowerCase();
+            const rows = document.querySelectorAll('#patientTable tbody tr');
+            rows.forEach(row => {
+                row.style.display = row.innerText.toLowerCase().includes(val) ? '' : 'none';
+            });
+        }
+
+        // Add Patient Quick Prompt
+        function addPatientModal() {
+            const name = prompt("Enter Patient Name:");
+            const test = prompt("Enter Test Name:", "CBC / Sugar");
+            const price = prompt("Enter Price (PKR):", "1000");
+            if(name && test) {
+                const tbody = document.querySelector('#patientTable tbody');
+                const row = `
+                    <tr>
+                        <td class="p-3 font-mono text-slate-400">#DL-${Math.floor(100 + Math.random() * 900)}</td>
+                        <td class="p-3 font-medium text-white">${name}</td>
+                        <td class="p-3">${test}</td>
+                        <td class="p-3"><span class="bg-amber-950 text-amber-400 px-2 py-0.5 rounded border border-amber-800">Processing</span></td>
+                        <td class="p-3">PKR ${price}</td>
+                        <td class="p-3"><button class="text-blue-400 hover:underline">Print Slip</button></td>
+                    </tr>
+                `;
+                tbody.innerHTML = row + tbody.innerHTML;
+            }
+        }
+
+        // Add IT Task
+        function addTaskModal() {
+            const task = prompt("Enter IT Maintenance Task Details:");
+            if(task) {
+                const list = document.getElementById('itTaskList');
+                list.innerHTML = `
+                    <li class="p-2 bg-slate-950 rounded border border-slate-800 flex justify-between">
+                        <span>${task}</span>
+                        <span class="text-emerald-400">Logged</span>
+                    </li>
+                ` + list.innerHTML;
+            }
+        }
+
+        // Initialize Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
