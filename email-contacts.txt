@@ -1,0 +1,166 @@
+CONTACTS_VERSION=2
+name,email
+Aasma Akbar,aasma.akbar@assiraatpublicschool.com
+Aatka Sadaf,aatka.sadaf@assiraat.org
+Abdul Raheem,abdul.raheem@asdaralshifa.com
+Abdul Razaq,abdul.razaq@asdaralshifa.com
+Abdul Razaq,abdul.razaq1@asdaralshifa.com
+Abdul Rehman,abdul.rehman@assiraatpublicschool.com
+Abdul Rehman,abdul.rehman@asdaralshifa.com
+Abdullah Khan,abdullah@assiraat.org
+Abiha Sajar,abiha.sajar@asdaralshifa.com
+Afifa Nasir,afifanasir@assiraatpublicschool.com
+Ahmad Saleem,ahmad.saleem@assiraat.org
+Ali Majeed,ali.majeed@asdaralshifa.com
+Anam Majeed,anam.majeed@assiraatpublicschool.com
+Anum Javed Sial,anum.javaid@assiraatpublicschool.com
+Arslan Irshad,arslan.irshad@assiraat.org
+Asbah Imtiaz,asbah.imtiaz@assiraat.org
+Asifa Khalil,asifakhalil@assiraatpublicschool.com
+Asma Manzoor,asmamanzoor@assiraatpublicschool.com
+Asma Mushtaq,asma.mushtaq@assiraatpublicschool.com
+Asma Saleem,asma.saleem@assiraatpublicschool.com
+Attiya Jamil,attia.jamil@assriaatpublicschool.com
+Badiha Tehreem,badiha.tehreem@assiraatpublicschool.com
+Bashir Ahmed,bashir.ahmed@asdaralshifa.com
+Bela Khan,executivedirector@assiraatpublicschool.com
+Bilal Ahmed,bilal.ahmed@assiraat.org
+Complaints,complaints@asdaralshifa.com
+Dilshad Ajmal,dilshad.ajmal@asdaralshifa.com
+Dilshad Nawaz,mdilshad@asdaralshifa.com
+Dr Aasim Sharif,aasim.sharif@asdaralshifa.com
+Dr Abdul Shakoor,abdul.shakoor@asdaralshifa.com
+Dr Adeel Anjum,adeel.anjum@asdaralshifa.com
+Dr Adil Mahmood Ranjha,adil.mahmood.ranjha@asdaralshifa.com
+Dr Adnan Bilal,adnan.bilal@asdaralshifa.com
+Dr Aisha Maqsood,aisha.maqsood@asdaralshifa.com
+Dr Ameer Hamza,ameer.hamza@asdaralshifa.com
+Dr Anfal Firdos,anfal.firdos@asdaralshifa.com
+Dr Aqsa Aleem,aqsa.aleem@asdaralshifa.com
+Dr Aruba Hayyat,syeda.arobahayat@asdaralshifa.com
+Dr Asghar Abbas,asghar.abbas@asdaralshifa.com
+Dr Behzad Tanweer,behzad.tanweer@asdaralshifa.com
+Dr Farooq Ahmed,farooq.ahmed@asdaralshifa.com
+Dr Farwa Rasheed,farwa.rasheed@asdaralshifa.com
+Dr Fawad Mueen,fawad.mueen@asdaralshifa.com
+Dr Hassan Raza,hassan.raza@asdaralshifa.com
+Dr Hussain Shakeel,hussain.shakeel@asdaralshifa.com
+Dr Iqra Akram,iqra.akram@asdaaralshifa.com
+Dr Iqra Battol,iqra.battol@asdaralshifa.com
+Dr Irfan Khan,irfan.khan@asdaralshifa.com
+Dr Irfan Yousaf,irfan.yousaf@asdaralshifa.com
+Dr Mohsin Mehmood,mohsin.mehmood@asdaralshifa.com
+Dr Muhammad Fawad,muhammad.fawad@asdaralshifa.com
+Dr Muhammad Muneeb,muhammad.muneeb@asdaralshifa.com
+Dr Muhammad Zubair,muhammad.zubair@asdaralshifa.com
+Dr Rabia Saeed,rabia.saeed@asdaralshifa.com
+Dr Romale Nazir,romale.nazir@asdaralshifa.com
+Dr Saima Saleem,saima.saleem@asdaralshifa.com
+Dr Sajjad Sarwar,sajjad.sarwar@asdaralshifa.com
+Dr Salman Lashari,salman.lashari@asdaralshifa.com
+Dr Salman Siddiqui,salman.siddiqui@asdaralshifa.com
+Dr Sara Khan,sara.khan@asdaralshifa.com
+Dr Shahid Bilal,shahid.bilal@asdaralshifa.com
+Dr Shoaib Sadiq,shoaib.sadiq@asdaralshifa.com
+Dr Sidra Hashim,sidra.hashim@asdaralshifa.com
+Dr Tahir Riaz,tahir.riaz@asdaralshifa.com
+Dr Tahira Abid,tahira.abid@asdaralshifa.com
+Dr Tazmeen Akram,tazmeen.akram@asdaralshifa.com
+Dr Ubaidullah,ubaidullah@asdaralshifa.com
+Dr Umair Afzal,umair.afzal@asdaralshifa.com
+Dr Umair Javed,umair.javed@asdaralshifa.com
+Dr Umar Iqbal,umar.iqbal@asdaralshifa.com
+Dr Usama Ahmed,usama.ahmed@asdaralshifa.com
+Dr Usman Rashid,usman.rashid@asdaralshifa.com
+Dr Wasif Mahmood,wasif.mahmood@asdaralshifa.com
+Dr Wasif Rizwan,wasif.rizwan@asdaralshifa.com
+Dr Zahra Jamana,zahra.jamana@asdaralshifa.com
+Dr Zaib Samraz,zaib.samraz@asdaralshifa.com
+Dr Zara Khan,zara.khan@asdaralshifa.com
+Durre Shahwar,principal@assiraatpublicschool.com
+Executive Director,executivedirector@assiraat.org
+Faiza Jamil,faiza.jamil@assiraat.org
+Farah Almas,farah.almas@asdaralshifa.com
+Fatima Kahlid,chiefexecutive@assiraat.org
+Fatima Khalid,viceprincipal@assiraatpublicschool.com
+Fatima Khalid,ceo@asdaralshifa.com
+Fozia Khadim,fozia.khadim@assiraatpublicschool.com
+Furqan Javaid,furqan.javaid@asdaralshifa.com
+Habibullah,habib.ullah@asdaralshifa.com
+Hanan Sarfraz,hanan.sarfraz@asdaralshifa.com
+Haseeb Ishaq,haseeb.ishaq@assiraatpublicschool.com
+Hassan Saif,hassan.saif@asdaralshifa.com
+HR,hr@assiraatpublicschool.com
+HR Assiraat,hr@assiraat.org
+Huda Sohail,huda.sohail@assiraat.org
+Ifham Urrehman,ifham.urrehman@assiraat.org
+info,info@assiraatpublicschool.com
+Info,info@asdaralshifa.com
+Iram Umer,iram.umer@assiraat.org
+Iram Waseem,iramwaseem@assiraatpublicschool.com
+Johra Abdullah,johra.abdullah@asdaralshifa.com
+Laiba Malik,laiba.malik@assiraatpublicschool.com
+Mahnoor Shahid,mahnoor.shahid@assiraatpublicschool.com
+Maria Izrar,maria.izrar@assiraatpublicschool.com
+Mehwish Ameen,mehwish.ameen@assiraatpublicschool.com
+Mehwish khan,mehwish.khan@assiraatpublicschool.com
+Misbah Ghaffar,misbah.ghaffar@assiraatpublicschool.com
+Misbah Javed,misbahjaveed@assiraatpublicschool.com
+Muhammad Abid,muhammad.abid@assiraatpublicschool.com
+Muhammad Adnan,muhammad.adnan@asdaralshifa.com
+Muhammad Arif,muhammad.arif@asdaralshifa.com
+Muhammad Ashraf,projectmanager@asdaralshifa.com
+Muhammad Danish,muhammad.danish@assiraatpublicschool.com
+Muhammad Jahanzeb,muhammad.jahanzeb@asdaralshifa.com
+Muhammad Jawad,muhammad.jawad@assiraat.org
+Muhammad Nadeem,muhammad.nadeem@asdaralshifa.com
+Muhammad saleem,muhammad.saleem@asdaralshifa.com
+Muhammad Shahid,mohammad.shahid@assiraatpublicschool.com
+Muhammad Shahzaib,muhammad.shahzaib@asdaralshifa.com
+Muhammad Sheharyar,muhammad.sheharyar@asdaralshifa.com
+Muhammad Taha,muhammad.taha@assiraat.org
+Muhammad Talha,muhammad.talha@asdaralshifa.com
+Muhammad Tariq,mtariq@assiraat.org
+Muhammad Tayyab,muhammadtayyab@asdaralshifa.com
+Muhammad Tayyab,mtayyab@assiraat.org
+Muhammad Usman,muhammad.usman@assiraatpublicschool.com
+Muhammad Usman,muhammad.usman@asdaralshifa.com
+Muhammad Waqas,muhammad.waqas@assiraatpublicschool.com
+Muhammad Waqas,siteengineer@asdaralshifa.com
+Muhammad Waseem,mwaseem@assiraatpublicschool.com
+Nasira Sultana,nasirarashid@assiraatpublicschool.com
+Naveed Ahmad,naveed.ahmed@assiraatpublicschool.com
+Naveed Ali,naveed.ali@asdaralshifa.com
+Noor Fatima,noor.fatima@assiraatpublicschool.com
+Noor ul Huda,noorulhuda@asdaralshifa.com
+Nosheen Sami,nosheensami@assiraatpublicschool.com
+Procurement,procurement@assiraatpublicschool.com
+Qazi Shafi,qazishafi@asdaralshifa.com
+Rabia Mirza,rabiamirza@assiraat.org
+Rabia Zameer,rabiazameer@assiraatpublicschool.com
+Raina Mannan,raina.mannan@assiraatpublicschool.com
+Ramadan Project,ramadan@assiraat.org
+Reena Yaqoob,reenayaqoob@assiraatpublicschool.com
+Rizwan Kamil,rizwan.kamil@assiraat.org
+Saad Akhtar,saadakhtar@assiraat.org
+Sadaf Rasheed,sadafrasheed@assiraatpublicschool.com
+Samreen Fiyaz,samreenfiyaz@assiraatpublicschool.com
+Sana Pervaiz,sana.pervaiz@asdaralshifa.com
+Sehreen Anjum,sehreen.anjum@assiraatpublicschool.com
+Sehrish Manzoor,sehrishmanzoor@assiraatpublicschool.com
+Shahnaz Kanwal,shahnazkanwal@assiraatpublicschool.com
+Shahrukh Ayaz,shahrukh.ayaz@asdaralshifa.com
+Shaista Bukhari,shaistabukhari@assiraatpublicschool.com
+Shanza Khan,shanza.khan@assiraatpublicschool.com
+Shawana Bibi,shawana.bibi@assiraatpublicschool.com
+Shoaib Karam,shoaib.karam@asdaralshifa.com
+Shumaila Munir,shumailamunir@assiraatpublicschool.com
+Sidra Tariq,sidratariq@assiraatpublicschool.com
+Talib Saeed,talib.saeed@assiraat.org
+Touqeer Khuram,touqeer.khuram@assiraatpublicschool.com
+Usaiba Sohail,usaiba.sohail@asdaralshifa.com
+Younis Khaliq,younis.khaliq@assiraat.org
+Yousaf Raza,yousaf.raza@assiraat.org
+Zafar jaffar,zafar.jaffar@assiraat.org
+Zahra Manan,pa.ceo@assiraat.org
+Zoya Zaka,zoya.zaka@assiratpublicschool.com
