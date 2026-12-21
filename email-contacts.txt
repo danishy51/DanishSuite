@@ -1,4 +1,4 @@
-CONTACTS_VERSION=2
+CONTACTS_VERSION=3
 name,email
 Aasma Akbar,aasma.akbar@assiraatpublicschool.com
 Aatka Sadaf,aatka.sadaf@assiraat.org
@@ -100,6 +100,7 @@ Iram Umer,iram.umer@assiraat.org
 Iram Waseem,iramwaseem@assiraatpublicschool.com
 Johra Abdullah,johra.abdullah@asdaralshifa.com
 Laiba Malik,laiba.malik@assiraatpublicschool.com
+M.Danish Hafeez,danish.hafeez@assiraatpublicschool.com
 Mahnoor Shahid,mahnoor.shahid@assiraatpublicschool.com
 Maria Izrar,maria.izrar@assiraatpublicschool.com
 Mehwish Ameen,mehwish.ameen@assiraatpublicschool.com
