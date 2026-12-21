@@ -1,2 +1,2 @@
-APP_VERSION=12
-APK_FILE=email-contacts-v12.apk.b64
+APP_VERSION=13
+APK_FILE=email-contacts-v13.apk.b64
