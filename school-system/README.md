@@ -1,4 +1,4 @@
-# As-Siraat Public High School — School Management System
+# As-Siraat Public Higher Secondary School — School Management System
 
 Single-page School Management System for As-Siraat Public Higher Secondary School, Ahmedpur East.
 As-Siraat Serving Humanity • Kotla Musa Khan Road, Ahmedpur East (District Bahawalpur)
