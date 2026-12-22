@@ -138,7 +138,7 @@ nav button.active{background:linear-gradient(135deg,#16a765,#087f4f);color:#fff;
 .login-brand .logo-box{width:120px;height:92px;padding:6px}
 .login-brand .logo-box img{width:auto;height:80px;max-width:100%;object-fit:contain}
 
-/* Danish fixes 2026-12-22: overlap, left brand, print, students subjects/photo */
+/* Login overlap, left brand, print, student subjects and photos */
 .login-wrap{grid-template-columns:minmax(0,1.85fr) minmax(380px,1fr)}
 .login-visual{padding:28px 40px 22px;justify-content:flex-start;min-width:0}
 .login-brand{flex:none}
@@ -210,7 +210,7 @@ body.dark .subject-chip{background:#123324;color:#7ee2b0}
  .badge{border:1px solid #9fcbb4}
 }
 
-/* Danish update 2026-12-22: Algerian school name, one-row header+tabs, users/rights, print name */
+/* Algerian school name, users and rights, print name */
 .school-name,.brand-left h1,.login-brand small b,#printHeader h1{font-family:Algerian,"Playfair Display",Georgia,serif}
 .login-brand small b{font-size:17px;letter-spacing:.3px}
 #schoolSelect{font-family:Algerian,Georgia,serif}
@@ -251,7 +251,7 @@ body.dark .rights-wrap{border-color:#333}
  #printHeader p,#printHeader .pright{color:#000}
 }
 
-/* Danish reverse 2026-12-22: tabs back to rows below header; login name font back to previous */
+/* Tabs in rows below the header; login name uses the previous font */
 header{flex-wrap:wrap;padding:12px 16px;gap:16px}
 .brand-left{gap:14px}
 .brand-left .logo-box{width:74px;height:74px;border-radius:18px}
@@ -266,6 +266,86 @@ body.dark .layout nav{background:rgba(10,10,10,.88);border-color:#2a2a2a}
 .login-brand small b{font-size:15px}
 @media(max-width:780px){.brand-left .logo-box{width:60px;height:60px}.layout nav{top:8px}.header-right{margin-left:0}}
 @media print{header,.layout nav{display:none!important}}
+
+/* Interactive login modules and full mobile responsiveness */
+html,body{max-width:100%;overflow-x:hidden}
+img,svg{max-width:100%}
+.login-pill{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:42px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.055);border-radius:9px;padding:9px 11px;font-size:13px;font-weight:650;color:#e8f6f0;text-align:left;transition:background .18s,border-color .18s,transform .18s}
+.login-pill:hover,.login-pill:focus-visible{border-color:#2fbf8f;background:rgba(47,191,143,.16);outline:none;transform:translateY(-1px)}
+.login-pill.active{background:rgba(47,191,143,.24);border-color:#2fbf8f;color:#fff}
+.pill-tooltip{position:absolute;left:8px;right:8px;bottom:calc(100% + 8px);z-index:30;background:#fff;color:#12352a;border-radius:9px;padding:8px 10px;font-size:12px;font-weight:600;line-height:1.35;box-shadow:0 12px 28px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(4px);transition:.18s;pointer-events:none}
+.login-pill:hover .pill-tooltip,.login-pill:focus-visible .pill-tooltip{opacity:1;visibility:visible;transform:translateY(0)}
+#loginModuleDesc{min-height:54px}
+.tablewrap{max-width:100%;-webkit-overflow-scrolling:touch}
+.toolbar>*{min-width:0}
+@media(max-width:900px){
+ .login-wrap{grid-template-columns:minmax(0,1fr);min-height:0}
+ .login-side{order:-1;min-height:0;padding:18px 14px 20px}
+ .login-card{width:min(460px,100%);padding:26px 20px 22px}
+ .login-contact{margin-top:16px}
+ .login-visual{padding:24px 18px;min-height:0}
+ .login-brand{gap:12px;align-items:center}
+ .login-brand .logo-box{width:96px;height:76px;border-radius:16px;padding:6px}
+ .login-brand h2{font-size:20px}
+ .login-brand p{font-size:10px;letter-spacing:1.8px}
+ .login-brand small{font-size:12px;line-height:1.45}
+ .login-hero{margin-top:24px}
+ .login-hero h1{font-size:clamp(34px,10vw,48px)}
+ .login-main{grid-template-columns:minmax(0,1fr);margin-top:8px}
+ .login-art{display:none}
+ header{margin:8px;padding:10px 12px;gap:10px;top:8px}
+ .brand-left{gap:10px;min-width:0;flex:1}
+ .brand-left .logo-box{width:54px;height:54px;border-radius:15px}
+ .brand-left h1{font-size:15px;white-space:normal}
+ .brand-left p{font-size:11px;white-space:normal}
+ .header-right{margin-left:auto}
+ .layout{padding:0 8px 18px}
+ .layout nav{top:84px;margin:0 0 10px;padding:9px;gap:7px}
+ .layout nav button{min-height:40px;padding:8px 11px;font-size:12.5px}
+ .panel{padding:16px 13px;border-radius:17px}
+ .panel h2{font-size:22px;flex-wrap:wrap}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card{padding:14px}.card b{font-size:26px}
+ .toolbar{gap:8px}
+ .toolbar input,.toolbar select{flex:1 1 100%;min-width:0;min-height:44px}
+ .toolbar .btn{flex:1 1 auto;min-height:44px}
+ .tablewrap{overflow-x:auto}
+ table{min-width:640px}
+ th,td{padding:9px 10px;font-size:13px}
+ .settings-grid{grid-template-columns:minmax(0,1fr)}
+ .setting-card{padding:16px;min-width:0}
+ .user-form{grid-template-columns:minmax(0,1fr)}
+ .rights-table{min-width:520px}
+ .modal{padding:10px}
+ .modal-card{width:100%;padding:18px 14px;margin:8px auto}
+ .formgrid{grid-template-columns:minmax(0,1fr)}
+ .subject-checks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .photo-field{align-items:flex-start;flex-wrap:wrap}
+ input,select,textarea{font-size:16px}
+ .btn{min-height:42px}
+}
+@media(max-width:480px){
+ .login-side{padding:12px 10px 16px}
+ .login-card{padding:22px 16px 18px;border-radius:18px}
+ .login-card h2{font-size:29px}
+ .login-visual{padding:20px 14px}
+ .login-brand{align-items:flex-start}
+ .login-brand .logo-box{width:78px;height:64px}
+ .login-brand h2{font-size:17px}
+ .pill-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .login-pill{padding:8px 8px;font-size:12px;gap:6px}
+ .pill-tooltip{left:0;right:auto;width:min(210px,72vw)}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .subject-checks{grid-template-columns:minmax(0,1fr)}
+ .brand-left h1{font-size:13.5px}
+ .current-user{display:none}
+ .logout-icon-btn{width:40px;height:40px}
+ .layout nav{top:76px}
+ .layout nav button{flex:1 1 calc(50% - 7px);justify-content:center;white-space:normal;text-align:center}
+ table{min-width:600px}
+}
+@media(max-width:340px){.pill-grid{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}}
+@media print{.pill-tooltip{display:none!important}}
 </style></head><body>
 
 <section id="login"><div class="login-wrap">
@@ -276,7 +356,7 @@ body.dark .layout nav{background:rgba(10,10,10,.88);border-color:#2a2a2a}
   <div class="login-hero"><h1>Smarter Learning.<br><span class="green">Simpler</span> School<br>Management.</h1>
   <p>Students, teachers, attendance, results, inventory and purchases — connected in one secure platform for your whole school.</p></div>
   <div class="login-main">
-   <div class="module-pills"><h3>Dashboard</h3><p>Students, attendance, inventory and pending work for the day at a glance.</p><div class="pill-grid" id="loginPills"></div></div>
+   <div class="module-pills"><h3 id="loginModuleTitle">Dashboard</h3><p id="loginModuleDesc" aria-live="polite">Students, attendance, inventory and pending work for the day at a glance. Hover over a module for a short description, or click it to see what it is used for.</p><div class="pill-grid" id="loginPills"></div></div>
    <div class="login-art" aria-hidden="true"><svg viewBox="0 0 560 360">
     <circle cx="410" cy="70" r="105" fill="none" stroke="rgba(120,255,205,.35)" stroke-dasharray="3 7"/><circle cx="410" cy="70" r="68" fill="none" stroke="rgba(120,255,205,.25)"/>
     <rect x="150" y="92" width="270" height="205" rx="18" fill="#0b4a3d" stroke="#2fbf8f" stroke-width="3"/>
@@ -301,7 +381,7 @@ body.dark .layout nav{background:rgba(10,10,10,.88);border-color:#2a2a2a}
     <div class="field"><label for="username">Username</label><span data-icon="user"></span><input id="username" autocomplete="username" required placeholder="Enter your username"></div>
     <div class="field"><label for="password">Password</label><span data-icon="lock"></span><input id="password" type="password" autocomplete="current-password" required placeholder="Enter your password"><button class="eye-btn" type="button" id="eyeBtn" aria-label="Show or hide password"><span data-icon="eye"></span></button></div>
     <div class="field"><label for="schoolSelect">School</label><span data-icon="building"></span><select id="schoolSelect"><option>As-Siraat Public Higher Secondary School</option></select></div>
-    <div class="forgot"><a href="#" onclick="alert('Password bhool gaye hain to school administration / IT Assistant se rabta karein.');return false">Forgot Password ?</a></div>
+    <div class="forgot"><a href="#" onclick="alert('If you have forgotten your password, please contact the school administration or IT Assistant.');return false">Forgot Password ?</a></div>
     <div class="err" id="loginErr"></div>
     <button class="login-btn" type="submit">LOGIN</button>
    </form>
@@ -348,19 +428,19 @@ const LOGIN_USER="admin", LOGIN_PASS="assiraat123";
 const CLASSES=["Nursery","Prep","1","2","3","4","5","6","7","8","9","10","11","12"];
 const F=(k,l,t="text",o=null)=>({k,l,t,o});
 const MODULES={
- students:{title:"Students",icon:"🎓",desc:"Har class ke students ka record, photo aur subjects ke saath. Class ya subject filter se find karein, sort bhi kar sakte hain.",filter:"class",fields:[F("photo","Photo","photo"),F("name","Student Name"),F("roll","Roll No"),F("class","Class","select",CLASSES),F("section","Section"),F("gender","Gender","select",["Boy","Girl"]),F("father","Father / Guardian"),F("phone","Parent Phone"),F("address","Address"),F("subjects","Subjects","subjects"),F("admissionDate","Admission Date","date"),F("status","Status","select",["Active","Left","Passed Out"])]},
- teachers:{title:"Teachers & Periods",icon:"👩‍🏫",desc:"Kaun sa teacher, kaun sa subject, kis class ko, roz aur haftay mein kitne periods.",fields:[F("name","Teacher Name"),F("subject","Subject"),F("classes","Classes Taught"),F("periodsDay","Periods / Day","number"),F("periodsWeek","Periods / Week","number"),F("qualification","Qualification"),F("phone","Phone"),F("email","Email","email")]},
- attendance:{title:"Attendance",icon:"✅",desc:"Roz ki attendance date aur class ke hisaab se mark karein.",filter:"class",fields:[F("date","Date","date"),F("class","Class","select",CLASSES),F("student","Student Name / Roll"),F("status","Status","select",["Present","Absent","Leave","Late"]),F("remarks","Remarks")]},
- results:{title:"Results / Report",icon:"📊",desc:"Exam marks, total aur grade ka record. Print report bhi kar sakte hain.",filter:"class",fields:[F("student","Student Name / Roll"),F("class","Class","select",CLASSES),F("exam","Exam"),F("subject","Subject"),F("marks","Marks Obtained","number"),F("total","Total Marks","number"),F("grade","Grade"),F("remarks","Remarks")]},
- timetable:{title:"Timetable",icon:"🕘",desc:"Din, period, class, subject, teacher aur room.",filter:"class",fields:[F("day","Day","select",["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]),F("period","Period"),F("time","Time"),F("class","Class","select",CLASSES),F("subject","Subject"),F("teacher","Teacher"),F("room","Room")]},
- inventory:{title:"Inventory",icon:"📦",desc:"School mein kya kya hai, kitni quantity, kahan rakha hai aur condition kya hai.",fields:[F("item","Item"),F("category","Category"),F("qty","Quantity","number"),F("location","Location / Room"),F("condition","Condition","select",["Good","Needs Repair","Damaged","In Use"]),F("remarks","Remarks")]},
- purchases:{title:"Purchases",icon:"🛒",desc:"Kya purchase hua, kitna, kitne ka, kab aur kis supplier se.",fields:[F("date","Date","date"),F("item","Item"),F("qty","Quantity","number"),F("price","Total Price (Rs)","number"),F("supplier","Supplier"),F("purchasedBy","Purchased By"),F("remarks","Remarks")]},
- notices:{title:"Notices / Circulars",icon:"📢",desc:"Staff, students aur parents ke liye notice record.",fields:[F("date","Date","date"),F("title","Title"),F("audience","Audience","select",["All","Staff","Students","Parents","Teachers"]),F("details","Details","textarea"),F("issuedBy","Issued By")]},
- complaints:{title:"Complaints",icon:"🛠️",desc:"IT, building ya kisi bhi maslay ki complaint aur us ka status.",fields:[F("date","Date","date"),F("type","Type","select",["IT / Computer","Photocopier / Printer","CCTV","Internet","Building","Other"]),F("location","Location"),F("details","Details","textarea"),F("reportedBy","Reported By"),F("status","Status","select",["Pending","In Progress","Resolved"])]},
- library:{title:"Library",icon:"📚",desc:"Books ka record, quantity aur issue status.",fields:[F("title","Book Title"),F("author","Author"),F("category","Category"),F("qty","Quantity","number"),F("shelf","Shelf"),F("issuedTo","Issued To"),F("status","Status","select",["Available","Issued","Lost","Damaged"])]},
- admissions:{title:"Admissions",icon:"📝",desc:"Naye admission applications aur un ka status.",filter:"class",fields:[F("date","Date","date"),F("student","Student Name"),F("class","Class Applied","select",CLASSES),F("father","Father / Guardian"),F("phone","Parent Phone"),F("previousSchool","Previous School"),F("status","Status","select",["Pending","Approved","Waiting","Rejected"])]},
- staff:{title:"Staff Directory",icon:"👥",desc:"Teachers ke ilawa tamam staff ka record. Email contacts ke liye Email Contacts app use karein.",fields:[F("name","Name"),F("designation","Designation"),F("department","Department"),F("phone","Phone"),F("email","Email","email"),F("joiningDate","Joining Date","date"),F("status","Status","select",["Active","On Leave","Left"])]},
- parents:{title:"Parents Notifications",icon:"💬",desc:"Parents ko bheje gaye message / notification ka log.",fields:[F("date","Date","date"),F("class","Class","select",CLASSES),F("channel","Channel","select",["WhatsApp","SMS","Call","Notice","Meeting"]),F("message","Message","textarea"),F("sentBy","Sent By"),F("status","Status","select",["Sent","Pending","Failed"])]}
+ students:{title:"Students",icon:"🎓",desc:"Student records for every class, with photos and subjects. Find students using class or subject filters and sorting.",filter:"class",fields:[F("photo","Photo","photo"),F("name","Student Name"),F("roll","Roll No"),F("class","Class","select",CLASSES),F("section","Section"),F("gender","Gender","select",["Boy","Girl"]),F("father","Father / Guardian"),F("phone","Parent Phone"),F("address","Address"),F("subjects","Subjects","subjects"),F("admissionDate","Admission Date","date"),F("status","Status","select",["Active","Left","Passed Out"])]},
+ teachers:{title:"Teachers & Periods",icon:"👩‍🏫",desc:"See which teacher teaches which subject and class, with daily and weekly period counts.",fields:[F("name","Teacher Name"),F("subject","Subject"),F("classes","Classes Taught"),F("periodsDay","Periods / Day","number"),F("periodsWeek","Periods / Week","number"),F("qualification","Qualification"),F("phone","Phone"),F("email","Email","email")]},
+ attendance:{title:"Attendance",icon:"✅",desc:"Mark daily attendance by date and class.",filter:"class",fields:[F("date","Date","date"),F("class","Class","select",CLASSES),F("student","Student Name / Roll"),F("status","Status","select",["Present","Absent","Leave","Late"]),F("remarks","Remarks")]},
+ results:{title:"Results / Report",icon:"📊",desc:"Record exam marks, totals and grades, and print result reports.",filter:"class",fields:[F("student","Student Name / Roll"),F("class","Class","select",CLASSES),F("exam","Exam"),F("subject","Subject"),F("marks","Marks Obtained","number"),F("total","Total Marks","number"),F("grade","Grade"),F("remarks","Remarks")]},
+ timetable:{title:"Timetable",icon:"🕘",desc:"Day, period, class, subject, teacher and room schedule.",filter:"class",fields:[F("day","Day","select",["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]),F("period","Period"),F("time","Time"),F("class","Class","select",CLASSES),F("subject","Subject"),F("teacher","Teacher"),F("room","Room")]},
+ inventory:{title:"Inventory",icon:"📦",desc:"Track school items, quantities, locations and condition.",fields:[F("item","Item"),F("category","Category"),F("qty","Quantity","number"),F("location","Location / Room"),F("condition","Condition","select",["Good","Needs Repair","Damaged","In Use"]),F("remarks","Remarks")]},
+ purchases:{title:"Purchases",icon:"🛒",desc:"Record what was purchased, quantity, cost, date and supplier.",fields:[F("date","Date","date"),F("item","Item"),F("qty","Quantity","number"),F("price","Total Price (Rs)","number"),F("supplier","Supplier"),F("purchasedBy","Purchased By"),F("remarks","Remarks")]},
+ notices:{title:"Notices / Circulars",icon:"📢",desc:"Record notices and circulars for staff, students and parents.",fields:[F("date","Date","date"),F("title","Title"),F("audience","Audience","select",["All","Staff","Students","Parents","Teachers"]),F("details","Details","textarea"),F("issuedBy","Issued By")]},
+ complaints:{title:"Complaints",icon:"🛠️",desc:"Record IT, building and other complaints and track their status.",fields:[F("date","Date","date"),F("type","Type","select",["IT / Computer","Photocopier / Printer","CCTV","Internet","Building","Other"]),F("location","Location"),F("details","Details","textarea"),F("reportedBy","Reported By"),F("status","Status","select",["Pending","In Progress","Resolved"])]},
+ library:{title:"Library",icon:"📚",desc:"Record books, quantities and issue status.",fields:[F("title","Book Title"),F("author","Author"),F("category","Category"),F("qty","Quantity","number"),F("shelf","Shelf"),F("issuedTo","Issued To"),F("status","Status","select",["Available","Issued","Lost","Damaged"])]},
+ admissions:{title:"Admissions",icon:"📝",desc:"Record new admission applications and their status.",filter:"class",fields:[F("date","Date","date"),F("student","Student Name"),F("class","Class Applied","select",CLASSES),F("father","Father / Guardian"),F("phone","Parent Phone"),F("previousSchool","Previous School"),F("status","Status","select",["Pending","Approved","Waiting","Rejected"])]},
+ staff:{title:"Staff Directory",icon:"👥",desc:"Records for all non-teaching staff. Use the Email Contacts app for email contacts.",fields:[F("name","Name"),F("designation","Designation"),F("department","Department"),F("phone","Phone"),F("email","Email","email"),F("joiningDate","Joining Date","date"),F("status","Status","select",["Active","On Leave","Left"])]},
+ parents:{title:"Parents Notifications",icon:"💬",desc:"Log messages and notifications sent to parents.",fields:[F("date","Date","date"),F("class","Class","select",CLASSES),F("channel","Channel","select",["WhatsApp","SMS","Call","Notice","Meeting"]),F("message","Message","textarea"),F("sentBy","Sent By"),F("status","Status","select",["Sent","Pending","Failed"])]}
 };
 const DEFAULT_SUBJECTS=["English","Urdu","Mathematics","Science","Computer","Islamiyat","Social Studies","Physics","Chemistry","Biology"];
 function demo(){const d={subjects:[...DEFAULT_SUBJECTS]};Object.keys(MODULES).forEach(k=>d[k]=[]);
@@ -371,7 +451,7 @@ function demo(){const d={subjects:[...DEFAULT_SUBJECTS]};Object.keys(MODULES).fo
  d.timetable=[{id:1,day:"Monday",period:"1",time:"7:30-8:10",class:"9",subject:"Mathematics",teacher:"Demo Teacher",room:"Room 9"}];
  d.inventory=[{id:1,item:"Demo Computer",category:"IT",qty:10,location:"Computer Lab",condition:"Good",remarks:"Demo entry"},{id:2,item:"Demo Photocopier",category:"Office",qty:1,location:"Admin Office",condition:"In Use",remarks:"Demo entry"}];
  d.purchases=[{id:1,date:"2026-12-01",item:"Demo Stationery",qty:100,price:15000,supplier:"Demo Supplier",purchasedBy:"Admin",remarks:"Demo entry"}];
- d.notices=[{id:1,date:"2026-12-22",title:"Demo Notice",audience:"All",details:"Ye demo notice hai. Asal notice yahan add karein.",issuedBy:"Admin"}];
+ d.notices=[{id:1,date:"2026-12-22",title:"Demo Notice",audience:"All",details:"This is a demo notice. Add the actual notice here.",issuedBy:"Admin"}];
  d.complaints=[{id:1,date:"2026-12-22",type:"IT / Computer",location:"Computer Lab",details:"Demo complaint",reportedBy:"Demo Staff",status:"Pending"}];
  d.library=[{id:1,title:"Demo Book",author:"Demo Author",category:"English",qty:5,shelf:"A-1",issuedTo:"",status:"Available"}];
  d.admissions=[{id:1,date:"2026-12-22",student:"Demo Applicant",class:"Nursery",father:"Demo Guardian",phone:"0300-0000000",previousSchool:"-",status:"Pending"}];
@@ -381,6 +461,7 @@ function demo(){const d={subjects:[...DEFAULT_SUBJECTS]};Object.keys(MODULES).fo
 let DB;try{DB=JSON.parse(localStorage.getItem("asSiraatSMSv1"))||demo()}catch(e){DB=demo()}
 Object.keys(MODULES).forEach(k=>{if(!Array.isArray(DB[k]))DB[k]=[]});if(!Array.isArray(DB.users))DB.users=[];if(!Array.isArray(DB.users))DB.users=[];if(!Array.isArray(DB.subjects)||!DB.subjects.length)DB.subjects=[...DEFAULT_SUBJECTS];
 let current="dashboard",editing=null,editingUser=null;
+(DB.notices||[]).forEach(n=>{if(n.details==="\u0059\u0065\u0020\u0064\u0065\u006d\u006f\u0020\u006e\u006f\u0074\u0069\u0063\u0065\u0020\u0068\u0061\u0069\u002e\u0020\u0041\u0073\u0061\u006c\u0020\u006e\u006f\u0074\u0069\u0063\u0065\u0020\u0079\u0061\u0068\u0061\u006e\u0020\u0061\u0064\u0064\u0020\u006b\u0061\u0072\u0065\u0069\u006e\u002e")n.details="This is a demo notice. Add the actual notice here."});
 const TAB_LIST=[["dashboard","Dashboard"],...Object.entries(MODULES).map(([k,m])=>[k,m.title]),["guide","Data Entry Guide"],["settings","Settings"]];
 function fullRights(){const r={};TAB_LIST.forEach(([k])=>r[k]={view:true,add:true,edit:true,del:true});return r}
 function currentUser(){const u=sessionStorage.getItem("asSiraatUser")||"";if(u===LOGIN_USER)return{username:LOGIN_USER,admin:true,rights:fullRights()};const f=(DB.users||[]).find(x=>x.username===u);return f?{username:f.username,admin:false,rights:f.rights||{}}:null}
@@ -393,7 +474,7 @@ setTheme(localStorage.getItem("asSiraatTheme")==="dark");
 
 $("loginForm").onsubmit=e=>{e.preventDefault();const un=$("username").value.trim(),pw=$("password").value;
  const ok=(un===LOGIN_USER&&pw===LOGIN_PASS)||(DB.users||[]).some(x=>x.username===un&&x.password===pw);
- if(ok){sessionStorage.setItem("asSiraatLogin","1");sessionStorage.setItem("asSiraatUser",un);current="dashboard";showApp()}else $("loginErr").textContent="Username ya password ghalat hai."};
+ if(ok){sessionStorage.setItem("asSiraatLogin","1");sessionStorage.setItem("asSiraatUser",un);current="dashboard";showApp()}else $("loginErr").textContent="Incorrect username or password."};
 function showApp(){if(!sessionStorage.getItem("asSiraatUser"))sessionStorage.setItem("asSiraatUser",LOGIN_USER);if(!can(current))current=firstAllowedTab();$("login").style.display="none";$("app").style.display="block";const u=currentUser();$("currentUserLabel").textContent=u?u.username:"";renderNav();render()}
 function logout(){sessionStorage.removeItem("asSiraatLogin");sessionStorage.removeItem("asSiraatUser");location.reload()}
 
@@ -425,15 +506,33 @@ administration:'<path d="M12 3l8 3v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-3z"/>
 };
 const icon=(k)=>`<span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[k]||ICON_PATHS.dashboard}</svg></span>`;
 document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=icon(el.dataset.icon)});
-const LOGIN_MODULES=[["dashboard","Dashboard"],["students","Students"],["teachers","Teachers"],["attendance","Attendance"],["results","Results"],["timetable","Timetable"],["inventory","Inventory"],["purchases","Purchase"],["library","Library"],["notices","Notices"],["complaints","Complaints"],["administration","Administration"]];
-$("loginPills").innerHTML=LOGIN_MODULES.map((m,i)=>`<span class="${i===0?'active':''}">${icon(m[0])}${m[1]}</span>`).join("");
+const LOGIN_MODULES=[
+["dashboard","Dashboard","School overview at a glance.","The Dashboard shows total students, teachers, staff, today's attendance, inventory, purchases, pending complaints and other important school information in one place."],
+["students","Students","Class-wise student records.","Use Students to maintain class-wise student records with photos, roll numbers, sections, guardians, parent phone numbers and subjects. Students can be searched, filtered and sorted."],
+["teachers","Teachers","Teacher subjects and periods.","Use Teachers & Periods to record which teacher teaches which subject and classes, along with daily and weekly period counts."],
+["attendance","Attendance","Daily class attendance.","Use Attendance to mark students Present, Absent, on Leave or Late by date and class."],
+["results","Results","Exam marks and reports.","Use Results / Report to record exam marks, total marks and grades, and to print result reports."],
+["timetable","Timetable","Daily period schedule.","Use Timetable to manage the day, period, time, class, subject, teacher and room for every lesson."],
+["inventory","Inventory","School items and condition.","Use Inventory to track school items, quantities, locations and condition, including items that need repair."],
+["purchases","Purchases","Purchase and supplier records.","Use Purchases to record purchased items, quantities, total prices, dates, suppliers and who made each purchase."],
+["library","Library","Books and issue status.","Use Library to record books, authors, categories, quantities, shelf locations and issue status."],
+["notices","Notices","Notices and circulars.","Use Notices / Circulars to record notices for staff, students, parents and teachers."],
+["complaints","Complaints","Problems and their status.","Use Complaints to record IT, printer, CCTV, internet, building and other problems and track whether they are pending, in progress or resolved."],
+["administration","Administration","Users, rights and settings.","Administration covers user accounts, module rights, backup import/export, theme settings and overall system control. Only the administrator can create users and assign rights."]];
+function showLoginModule(i,full){
+ const m=LOGIN_MODULES[i];if(!m)return;
+ document.querySelectorAll("#loginPills .login-pill").forEach((el,j)=>el.classList.toggle("active",j===i));
+ $("loginModuleTitle").textContent=m[1];
+ $("loginModuleDesc").textContent=full?m[3]:m[2];
+}
+$("loginPills").innerHTML=LOGIN_MODULES.map((m,i)=>`<button type="button" class="login-pill${i===0?' active':''}" data-login-module="${i}" aria-label="${m[1]}: ${m[2]}" onmouseenter="showLoginModule(${i},false)" onfocus="showLoginModule(${i},false)" onclick="showLoginModule(${i},true)">${icon(m[0])}<span>${m[1]}</span><span class="pill-tooltip" role="tooltip">${m[2]}</span></button>`).join("");
 $("eyeBtn").onclick=()=>{const p=$("password");p.type=p.type==="password"?"text":"password";$("password").focus()};
 
 function renderNav(){let h="";
  for(const[k,title]of TAB_LIST){if(!can(k))continue;const ic=k==="dashboard"?"dashboard":k==="guide"?"guide":k==="settings"?"settings":k;
   h+=`<button class="${current===k?"active":""}" onclick="go('${k}')">${icon(ic)}${title}</button>`}
- $("nav").innerHTML=h||"<span class='muted'>No module access. Admin se rights lein.</span>"}
-function go(k){if(!can(k)){alert("Is module ka right aap ko nahi diya gaya.");return}current=k;renderNav();render();window.scrollTo({top:0,behavior:"smooth"})}
+ $("nav").innerHTML=h||"<span class='muted'>No module access. Please ask the administrator for access rights.</span>"}
+function go(k){if(!can(k)){alert("You do not have access to this module.");return}current=k;renderNav();render();window.scrollTo({top:0,behavior:"smooth"})}
 function render(){if(!can(current)){current=firstAllowedTab();renderNav()}
  if(current==="dashboard")return dashboard();if(current==="guide")return guide();if(current==="settings")return settingsView();moduleView(current)}
 function dashboard(){const today=new Date().toISOString().slice(0,10),att=DB.attendance.filter(a=>a.date===today);
@@ -441,7 +540,7 @@ function dashboard(){const today=new Date().toISOString().slice(0,10),att=DB.att
  const purchaseTotal=DB.purchases.reduce((s,p)=>s+(+p.price||0),0),invQty=DB.inventory.reduce((s,p)=>s+(+p.qty||0),0);
  const cards=[["Students",DB.students.length],["Teachers",DB.teachers.length],["Staff",DB.staff.length],["Present Today",present],["Absent Today",absent],["Inventory Items",invQty],["Purchases (Rs)",purchaseTotal.toLocaleString()],["Pending Complaints",DB.complaints.filter(c=>c.status!=="Resolved").length],["Library Books",DB.library.reduce((s,b)=>s+(+b.qty||0),0)],["Admissions Pending",DB.admissions.filter(a=>a.status==="Pending").length],["Subjects",DB.subjects.length]];
  $("content").innerHTML=`<h2>Dashboard</h2><p class="muted">As-Siraat Public Higher Secondary School, Ahmedpur East — free education, Nursery to 12th, 350+ students. School timing: Monday–Saturday 7:00 AM–4:00 PM.</p>
- <p class="notice-demo"><b>Demo data:</b> Shuru mein sirf demo entries hain taake system samajh aaye. Asal data add karne se pehle demo entries delete kar dein. Data is browser ke localStorage mein save hota hai — backup ke liye Settings se Export Backup lazmi lein.</p>
+ <p class="notice-demo"><b>Demo data:</b> The system starts with demo entries only so you can understand how it works. Delete the demo entries before adding actual data. Data is saved in this browser's local storage, so always take an Export Backup from Settings.</p>
  <div class="cards">${cards.map(c=>`<div class="glass card"><b>${esc(c[1])}</b><span>${esc(c[0])}</span></div>`).join("")}</div>
  <h3>Latest Notices</h3>${DB.notices.slice(-3).reverse().map(n=>`<p><span class="badge">${esc(n.date)}</span> <b>${esc(n.title)}</b> — ${esc(n.details)}</p>`).join("")||"<p class='muted'>No notices yet.</p>"}
  <div class="toolbar no-print"><button class="btn secondary" onclick="printReport('Dashboard Report')">Print Dashboard</button>${can("settings")?`<button class="btn" onclick="go('settings')">Settings / Backup</button>`:""}</div>`}
@@ -456,12 +555,12 @@ function moduleView(k){const m=MODULES[k];
  ${k==="students"?'<div id="subjectsPanel"></div>':""}
  <div id="tableBox"></div>`;drawTable(k)}
 function toggleSubjectsPanel(){const el=$("subjectsPanel");if(!el)return;if(el.innerHTML){el.innerHTML="";return}
- el.innerHTML=`<div class="glass subjects-panel no-print"><h3 style="margin:0">Subjects List</h3><p class="muted" style="margin:6px 0 0">Naya subject add karein ya purana remove karein. Student form aur subject filter mein yehi list aayegi.</p>
+ el.innerHTML=`<div class="glass subjects-panel no-print"><h3 style="margin:0">Subjects List</h3><p class="muted" style="margin:6px 0 0">Add a new subject or remove an existing one. This same list appears in the student form and subject filter.</p>
  <div class="chips">${DB.subjects.map(x=>`<span class="subject-chip">${esc(x)}<button type="button" title="Remove" onclick="removeSubject('${esc(x).replace(/'/g,"\\'")}')">×</button></span>`).join("")}</div>
  <div style="display:flex;gap:10px;flex-wrap:wrap"><input id="newSubject" placeholder="New subject name" style="flex:1;min-width:180px;width:auto"><button class="btn" type="button" onclick="addSubjectFromPanel()">Add Subject</button></div></div>`}
 function addSubject(name){name=String(name||"").trim();if(!name)return false;if(DB.subjects.some(x=>x.toLowerCase()===name.toLowerCase()))return false;DB.subjects.push(name);DB.subjects.sort((a,b)=>a.localeCompare(b));save();return true}
-function addSubjectFromPanel(){if(!can("students","edit"))return alert("Subject change ka right nahi hai.");if(addSubject($("newSubject").value)){moduleView("students");toggleSubjectsPanel()}else alert("Subject pehle se hai ya naam khaali hai.")}
-function removeSubject(name){if(!can("students","edit"))return alert("Subject change ka right nahi hai.");if(!confirm(name+" subject list se remove kar dein? Students ke record mein likha subject waisa hi rahega."))return;DB.subjects=DB.subjects.filter(x=>x!==name);save();moduleView("students");toggleSubjectsPanel()}
+function addSubjectFromPanel(){if(!can("students","edit"))return alert("You do not have permission to change subjects.");if(addSubject($("newSubject").value)){moduleView("students");toggleSubjectsPanel()}else alert("This subject already exists or the name is empty.")}
+function removeSubject(name){if(!can("students","edit"))return alert("You do not have permission to change subjects.");if(!confirm("Remove "+name+" from the subject list? The subject already saved in student records will remain unchanged."))return;DB.subjects=DB.subjects.filter(x=>x!==name);save();moduleView("students");toggleSubjectsPanel()}
 function cellHtml(x,r){if(x.k==="photo")return r.photo?`<img class="student-photo" src="${r.photo}" alt="">`:`<span class="student-photo-fallback">${esc((r.name||"?").trim().charAt(0).toUpperCase())}</span>`;
  if(x.k==="subjects"){const arr=Array.isArray(r.subjects)?r.subjects:(r.subjects?[r.subjects]:[]);return arr.length?`<span class="subject-badges">${arr.map(v=>`<span class="badge">${esc(v)}</span>`).join("")}</span>`:"-"}
  if(x.k==="status"||x.k==="condition")return `<span class="badge">${esc(r[x.k])}</span>`;return esc(r[x.k])}
@@ -471,19 +570,19 @@ function drawTable(k){const m=MODULES[k],q=($("q")?.value||"").toLowerCase(),f=$
   const sort=$("sortBy")?.value||"name";rows=[...rows].sort((a,b)=>sort==="roll"?String(a.roll||"").localeCompare(String(b.roll||""),undefined,{numeric:true}):sort==="class"?(CLASSES.indexOf(String(a.class))-CLASSES.indexOf(String(b.class)))||String(a.name||"").localeCompare(String(b.name||"")):sort==="subject"?String((a.subjects||[])[0]||"").localeCompare(String((b.subjects||[])[0]||""))||String(a.name||"").localeCompare(String(b.name||"")):String(a.name||"").localeCompare(String(b.name||"")))}
  $("tableBox").innerHTML=`<p class="muted">${rows.length} record(s)</p><div class="tablewrap"><table><thead><tr>${m.fields.map(x=>`<th class="${k==="students"&&(x.k==="photo"||x.k==="address"||x.k==="subjects")?"no-print-col":""}">${x.l}</th>`).join("")}<th class="no-print">Actions</th></tr></thead>
  <tbody>${rows.map(r=>`<tr>${m.fields.map(x=>`<td class="${k==="students"&&(x.k==="photo"||x.k==="address"||x.k==="subjects")?"no-print-col":""}">${cellHtml(x,r)}</td>`).join("")}
- <td class="no-print" style="white-space:nowrap">${can(k,"edit")?`<button class="btn secondary small" onclick="openForm('${k}',${r.id})">Edit</button>`:""} ${can(k,"del")?`<button class="btn danger small" onclick="del('${k}',${r.id})">Delete</button>`:""}</td></tr>`).join("")||`<tr><td colspan="${m.fields.length+1}">No record found. “Add New” se pehla record add karein.</td></tr>`}</tbody></table></div>`}
+ <td class="no-print" style="white-space:nowrap">${can(k,"edit")?`<button class="btn secondary small" onclick="openForm('${k}',${r.id})">Edit</button>`:""} ${can(k,"del")?`<button class="btn danger small" onclick="del('${k}',${r.id})">Delete</button>`:""}</td></tr>`).join("")||`<tr><td colspan="${m.fields.length+1}">No record found. Use “Add New” to add the first record.</td></tr>`}</tbody></table></div>`}
 let pendingPhoto="";
-function openForm(k,id=null){if(id?!can(k,"edit"):!can(k,"add")){alert("Is kaam ka right aap ko nahi diya gaya.");return}editing={k,id};const m=MODULES[k],r=id?DB[k].find(x=>x.id===id):{};pendingPhoto=r.photo||"";
+function openForm(k,id=null){if(id?!can(k,"edit"):!can(k,"add")){alert("You do not have permission to perform this action.");return}editing={k,id};const m=MODULES[k],r=id?DB[k].find(x=>x.id===id):{};pendingPhoto=r.photo||"";
  $("modalTitle").textContent=(id?"Edit ":"Add ")+m.title;
  $("formFields").innerHTML=m.fields.map(x=>`<div class="${x.t==="textarea"||x.t==="subjects"||x.t==="photo"?"full":""}"><label>${x.l}</label>${
-  x.t==="subjects"?`<div class="subject-checks" id="subjectChecks">${DB.subjects.map(v=>`<label><input type="checkbox" name="subjects" value="${esc(v)}" ${(Array.isArray(r.subjects)?r.subjects:[]).includes(v)?"checked":""}>${esc(v)}</label>`).join("")}</div><div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap"><input id="formNewSubject" placeholder="New subject add karein" style="flex:1;min-width:170px;width:auto"><button class="btn secondary" type="button" onclick="addSubjectInForm()">Add Subject</button></div>`:
-  x.t==="photo"?`<div class="photo-field"><img id="photoPreview" src="${pendingPhoto||""}" alt="" style="${pendingPhoto?"":"display:none"}"><span id="photoFallback" class="student-photo-fallback" style="width:76px;height:76px;font-size:28px;${pendingPhoto?"display:none":""}">${esc((r.name||"?").charAt(0).toUpperCase())}</span><div><label class="btn secondary" style="display:inline-block;margin:0">Photo Upload<input type="file" accept="image/*" hidden onchange="handlePhoto(event)"></label><p class="muted" style="margin:8px 0 0;font-size:12px">Photo chhoti size mein save hogi taake data halka rahe.</p></div></div>`:
+  x.t==="subjects"?`<div class="subject-checks" id="subjectChecks">${DB.subjects.map(v=>`<label><input type="checkbox" name="subjects" value="${esc(v)}" ${(Array.isArray(r.subjects)?r.subjects:[]).includes(v)?"checked":""}>${esc(v)}</label>`).join("")}</div><div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap"><input id="formNewSubject" placeholder="Add a new subject" style="flex:1;min-width:170px;width:auto"><button class="btn secondary" type="button" onclick="addSubjectInForm()">Add Subject</button></div>`:
+  x.t==="photo"?`<div class="photo-field"><img id="photoPreview" src="${pendingPhoto||""}" alt="" style="${pendingPhoto?"":"display:none"}"><span id="photoFallback" class="student-photo-fallback" style="width:76px;height:76px;font-size:28px;${pendingPhoto?"display:none":""}">${esc((r.name||"?").charAt(0).toUpperCase())}</span><div><label class="btn secondary" style="display:inline-block;margin:0">Photo Upload<input type="file" accept="image/*" hidden onchange="handlePhoto(event)"></label><p class="muted" style="margin:8px 0 0;font-size:12px">The photo will be saved at a small size to keep the data light.</p></div></div>`:
   x.t==="select"?`<select name="${x.k}">${x.o.map(o=>`<option ${String(r[x.k]??"")===o?"selected":""}>${o}</option>`).join("")}</select>`:
   x.t==="textarea"?`<textarea name="${x.k}" rows="3">${esc(r[x.k])}</textarea>`:
   `<input name="${x.k}" type="${x.t}" value="${esc(r[x.k]??(x.t==="date"?new Date().toISOString().slice(0,10):""))}">`}</div>`).join("");
  $("modal").classList.add("open")}
 function closeModal(){$("modal").classList.remove("open")}
-function addSubjectInForm(){const v=$("formNewSubject").value;if(!addSubject(v)){alert("Subject pehle se hai ya naam khaali hai.");return}
+function addSubjectInForm(){const v=$("formNewSubject").value;if(!addSubject(v)){alert("This subject already exists or the name is empty.");return}
  const checked=[...document.querySelectorAll('input[name="subjects"]:checked')].map(x=>x.value);
  $("subjectChecks").innerHTML=DB.subjects.map(x=>`<label><input type="checkbox" name="subjects" value="${esc(x)}" ${checked.includes(x)||x===v.trim()?"checked":""}>${esc(x)}</label>`).join("");$("formNewSubject").value=""}
 function handlePhoto(e){const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const max=300,scale=Math.min(1,max/Math.max(img.width,img.height));
@@ -494,21 +593,21 @@ $("recordForm").onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);
  if(editing.k==="students"){data.subjects=fd.getAll("subjects");data.photo=pendingPhoto}
  if(editing.id){Object.assign(DB[editing.k].find(x=>x.id===editing.id),data)}else DB[editing.k].push({id:Date.now(),...data});
  save();closeModal();render()};
-function del(k,id){if(!can(k,"del")){alert("Delete ka right aap ko nahi diya gaya.");return}if(confirm("Ye record delete kar dein?")){DB[k]=DB[k].filter(x=>x.id!==id);save();render()}}
-function guide(){$("content").innerHTML=`<h2>🧑‍💻 Data Entry Guide</h2><p class="muted">Data entry operator ke liye step-by-step tareeqa.</p><ol class="guide">
- <li><b>Login karein</b> aur Dashboard par total students, attendance aur pending kaam check karein.</li>
- <li><b>Students:</b> Naya student aaye to Students → Add New. Photo upload karein, naam, roll no, class, section, guardian, parent phone aur student ke subjects tick karein. Naya subject wahi form se ya Manage Subjects se add ho sakta hai. Class filter, subject filter aur sort se list find karein.</li>
- <li><b>Teachers & Periods:</b> Har teacher ka subject, classes aur roz/haftay ke periods update rakhein. Timetable change ho to dono jagah update karein.</li>
- <li><b>Attendance:</b> Roz subah date aur class select karke har student Present/Absent/Leave/Late mark karein.</li>
- <li><b>Results:</b> Exam ke baad student, subject, marks aur total likhein. Report print karne ke liye Results → Print Report.</li>
- <li><b>Inventory:</b> Jo cheez school mein hai wo yahan likhein — quantity, room/location aur condition. Kharab cheez ko “Needs Repair” mark karein.</li>
- <li><b>Purchases:</b> Har khareedari usi din likhein — item, quantity, total price, supplier aur kis ne khareeda. Bill sambhal kar rakhein.</li>
- <li><b>Notices & Parents:</b> Notice pehle Notices mein likhein, phir parents ko WhatsApp/SMS bhejne ke baad Parents Notifications mein log bana dein.</li>
- <li><b>Complaints:</b> Masla aate hi complaint add karein, hal ho jaye to status Resolved kar dein.</li>
- <li><b>Library / Admissions / Staff:</b> Book issue/return, naye admission aur staff tabdeeli usi din update karein.</li>
- <li><b>Backup lazmi hai:</b> Haftay mein kam az kam ek dafa Settings se Export Backup lekar file mehfooz jagah rakhein. Data abhi isi browser mein save hota hai; browser data clear ho to record ja sakta hai.</li>
- <li><b>Galti ho jaye</b> to Edit se theek karein, Delete sirf confirm karke karein.</li></ol>
- <p class="notice-demo">Asal multi-user security aur sab computers par ek hi data ke liye baad mein Firebase login/database lagana hoga. Abhi ye system ek operator/computer ke demo aur shuruaati istemal ke liye hai.</p>`}
+function del(k,id){if(!can(k,"del")){alert("You do not have permission to delete records.");return}if(confirm("Delete this record?")){DB[k]=DB[k].filter(x=>x.id!==id);save();render()}}
+function guide(){$("content").innerHTML=`<h2>🧑‍💻 Data Entry Guide</h2><p class="muted">Step-by-step instructions for the data entry operator.</p><ol class="guide">
+ <li><b>Sign in</b> and check total students, attendance and pending work on the Dashboard.</li>
+ <li><b>Students:</b> When a new student joins, go to Students → Add New. Upload a photo and enter the name, roll number, class, section, guardian, parent phone number and subjects. A new subject can be added from the same form or through Manage Subjects. Use the class filter, subject filter and sorting to find students.</li>
+ <li><b>Teachers & Periods:</b> Keep every teacher's subject, classes and daily/weekly periods updated. When the timetable changes, update both places.</li>
+ <li><b>Attendance:</b> Every morning, select the date and class and mark each student Present, Absent, Leave or Late.</li>
+ <li><b>Results:</b> After an exam, enter the student, subject, marks obtained and total marks. To print a report, go to Results → Print Report.</li>
+ <li><b>Inventory:</b> Record every school item here with its quantity, room/location and condition. Mark faulty items as “Needs Repair”.</li>
+ <li><b>Purchases:</b> Record every purchase on the same day: item, quantity, total price, supplier and purchased by. Keep the bill safely.</li>
+ <li><b>Notices & Parents:</b> First record the notice in Notices, then log it in Parents Notifications after sending it to parents by WhatsApp or SMS.</li>
+ <li><b>Complaints:</b> Add a complaint as soon as a problem is reported, and set its status to Resolved when it is fixed.</li>
+ <li><b>Library / Admissions / Staff:</b> Update book issues/returns, new admissions and staff changes on the same day.</li>
+ <li><b>Backup is essential:</b> At least once a week, use Export Backup in Settings and keep the file in a safe place. Data is currently saved in this browser; clearing browser data may remove the records.</li>
+ <li><b>If a mistake is made,</b> correct it with Edit. Use Delete only after confirming carefully.</li></ol>
+ <p class="notice-demo">Real multi-user security and shared data across all computers will require a Firebase login/database later. For now, this system is for demonstration and initial use by one operator/computer.</p>`}
 
 function rightsSummary(r){const n=TAB_LIST.filter(([k])=>r&&r[k]&&r[k].view).map(([,t])=>t);return n.length?n.join(", "):"No access"}
 function userRightsFormHtml(rights){rights=rights||{};
@@ -516,55 +615,55 @@ function userRightsFormHtml(rights){rights=rights||{};
  ${TAB_LIST.map(([k,title])=>{const r=rights[k]||{};const onlyView=(k==="dashboard"||k==="guide");
   const cb=a=>`<td><input type="checkbox" name="right_${k}_${a}" ${r[a]?"checked":""} ${onlyView&&a!=="view"?"disabled":""}></td>`;
   return `<tr><td>${title}</td>${cb("view")}${cb("add")}${cb("edit")}${cb("del")}</tr>`}).join("")}
- </tbody></table></div><p class="muted" style="font-size:12px">View = tab dikhega aur data parh sakega. Add = naya record. Edit = record change. Delete = record delete. Settings mein user banana sirf admin kar sakta hai.</p>`}
+ </tbody></table></div><p class="muted" style="font-size:12px">View = the tab is visible and its data can be read. Add = create a new record. Edit = change a record. Delete = delete a record. Only the administrator can create users in Settings.</p>`}
 function editUser(un){const u=(DB.users||[]).find(x=>x.username===un);if(!u)return;editingUser=un;settingsView();
- $("newUsername").value=u.username;$("newFullName").value=u.fullName||"";$("newPassword").value="";$("newPassword").placeholder="Naya password (khaali = purana rahega)";
+ $("newUsername").value=u.username;$("newFullName").value=u.fullName||"";$("newPassword").value="";$("newPassword").placeholder="New password (leave blank to keep the current password)";
  $("userFormTitle").textContent="Edit User: "+u.username;$("saveUserBtn").textContent="Update User";window.scrollTo({top:0,behavior:"smooth"})}
 function cancelEditUser(){editingUser=null;settingsView()}
 function saveUser(){const un=$("newUsername").value.trim(),pw=$("newPassword").value,fn=$("newFullName").value.trim();
- if(!un)return alert("Username likhein.");
- if(un===LOGIN_USER)return alert("Ye username admin ka hai, doosra username rakhein.");
- if(!editingUser&&!pw)return alert("Password likhein.");
- if((DB.users||[]).some(x=>x.username===un&&x.username!==editingUser))return alert("Ye username pehle se hai.");
+ if(!un)return alert("Please enter a username.");
+ if(un===LOGIN_USER)return alert("This username belongs to the administrator. Please choose another username.");
+ if(!editingUser&&!pw)return alert("Please enter a password.");
+ if((DB.users||[]).some(x=>x.username===un&&x.username!==editingUser))return alert("This username already exists.");
  const rights={};TAB_LIST.forEach(([k])=>{rights[k]={};["view","add","edit","del"].forEach(a=>{const el=document.querySelector(`input[name="right_${k}_${a}"]`);rights[k][a]=!!(el&&el.checked&&!el.disabled)});
   if(rights[k].add||rights[k].edit||rights[k].del)rights[k].view=true});
  if(editingUser){const u=DB.users.find(x=>x.username===editingUser);u.username=un;u.fullName=fn;if(pw)u.password=pw;u.rights=rights}
  else DB.users.push({username:un,password:pw,fullName:fn,rights});
- editingUser=null;save();settingsView();alert("User save ho gaya. Ab ye user isi username/password se login kar sakta hai.")}
-function deleteUser(un){if(!confirm(un+" user delete kar dein?"))return;DB.users=DB.users.filter(x=>x.username!==un);if(editingUser===un)editingUser=null;save();settingsView()}
-function usersCardHtml(){const u=currentUser();if(!u||!u.admin)return `<div class="glass setting-card users-card"><h3>${icon('user')}Users & Rights</h3><p>New user banana aur rights dena sirf <b>admin</b> kar sakta hai. Aap ka username: <b>${esc(u?u.username:"")}</b></p></div>`;
+ editingUser=null;save();settingsView();alert("User saved. This user can now sign in with this username and password.")}
+function deleteUser(un){if(!confirm("Delete user "+un+"?"))return;DB.users=DB.users.filter(x=>x.username!==un);if(editingUser===un)editingUser=null;save();settingsView()}
+function usersCardHtml(){const u=currentUser();if(!u||!u.admin)return `<div class="glass setting-card users-card"><h3>${icon('user')}Users & Rights</h3><p>Only the <b>administrator</b> can create new users and assign rights. Your username: <b>${esc(u?u.username:"")}</b></p></div>`;
  const editing=editingUser?(DB.users||[]).find(x=>x.username===editingUser):null;
- return `<div class="glass setting-card users-card"><h3>${icon('user')}<span id="userFormTitle">${editing?"Edit User: "+esc(editing.username):"New User Add Karein"}</span></h3>
- <p>Username aur password ke saath new user banayein aur saath hi tick karke rights dein ke kis kis cheez ka right dena hai. Jis module ka View right nahi hoga, wo tab us user ko dikhega hi nahi.</p>
+ return `<div class="glass setting-card users-card"><h3>${icon('user')}<span id="userFormTitle">${editing?"Edit User: "+esc(editing.username):"Add New User"}</span></h3>
+ <p>Create a new user with a username and password, and tick the rights to grant for each module. A module without the View right will not be visible to that user.</p>
  <div class="user-form">
   <div><label>Username</label><input id="newUsername" placeholder="e.g. teacher1" autocomplete="off"></div>
   <div><label>Full Name (optional)</label><input id="newFullName" placeholder="e.g. Ahmed Khan"></div>
-  <div><label>Password</label><input id="newPassword" type="text" placeholder="Password likhein" autocomplete="off"></div>
+  <div><label>Password</label><input id="newPassword" type="text" placeholder="Enter password" autocomplete="off"></div>
   <div style="display:flex;gap:8px"><button class="btn" id="saveUserBtn" onclick="saveUser()">${editing?"Update User":"Create User"}</button>${editing?`<button class="btn secondary" onclick="cancelEditUser()">Cancel</button>`:""}</div>
  </div>
  ${userRightsFormHtml(editing?editing.rights:null)}
- <h4 style="margin:16px 0 8px">Mojooda Users</h4>
+ <h4 style="margin:16px 0 8px">Existing Users</h4>
  <div class="tablewrap"><table style="min-width:560px"><thead><tr><th>Username</th><th>Full Name</th><th>Rights (View)</th><th>Actions</th></tr></thead><tbody>
- <tr><td><b>admin</b></td><td>Administrator</td><td>Sab modules, full rights</td><td>—</td></tr>
+ <tr><td><b>admin</b></td><td>Administrator</td><td>All modules, full rights</td><td>—</td></tr>
  ${(DB.users||[]).map(x=>`<tr><td><b>${esc(x.username)}</b></td><td>${esc(x.fullName||"-")}</td><td>${esc(rightsSummary(x.rights))}</td>
-  <td style="white-space:nowrap"><button class="btn secondary small" onclick="editUser('${esc(x.username).replace(/'/g,"\\'")}')">Edit</button> <button class="btn danger small" onclick="deleteUser('${esc(x.username).replace(/'/g,"\\'")}')">Delete</button></td></tr>`).join("")||`<tr><td colspan="4" class="muted">Abhi admin ke ilawa koi user nahi hai.</td></tr>`}
+  <td style="white-space:nowrap"><button class="btn secondary small" onclick="editUser('${esc(x.username).replace(/'/g,"\\'")}')">Edit</button> <button class="btn danger small" onclick="deleteUser('${esc(x.username).replace(/'/g,"\\'")}')">Delete</button></td></tr>`).join("")||`<tr><td colspan="4" class="muted">There are no users yet other than the administrator.</td></tr>`}
  </tbody></table></div>
- <p class="notice-demo" style="margin-top:12px"><b>Note:</b> Ye users/rights abhi front-end only hain, data isi browser mein save hota hai. Asal security aur sab computers par ek hi login/data ke liye baad mein Firebase login lagana hoga.</p></div>`}
+ <p class="notice-demo" style="margin-top:12px"><b>Note:</b> These users and rights are currently front-end only, and data is saved in this browser. Real security and shared login/data across all computers will require a Firebase login later.</p></div>`}
 function settingsView(){
  const dark=document.body.classList.contains("dark");
- $("content").innerHTML=`<h2>${icon('settings')}Settings</h2><p class="muted">Import, Export Backup, theme aur data settings yahan hain.</p>
+ $("content").innerHTML=`<h2>${icon('settings')}Settings</h2><p class="muted">Import, Export Backup, theme and data settings are available here.</p>
  <div class="settings-grid">${usersCardHtml()}
-  <div class="glass setting-card"><h3>${icon('download')}Export Backup</h3><p>Saara school data JSON file mein download karein. Haftay mein kam az kam ek dafa backup lazmi lein.</p>${can("settings","view")?`<button class="btn" onclick="exportData()">Export Backup</button>`:"<p class=muted>Export ka right nahi hai.</p>"}</div>
-  <div class="glass setting-card"><h3>${icon('upload')}Import Backup</h3><p>Pehle export ki hui JSON backup file select karke data wapas layein.</p>${can("settings","add")||can("settings","edit")?`<label class="btn secondary" style="display:inline-block;margin:0">Import Backup<input type="file" accept=".json,application/json" hidden onchange="importData(event)"></label>`:"<p class=muted>Import ka right nahi hai.</p>"}</div>
-  <div class="glass setting-card"><h3>${icon('theme')}Theme</h3><p>Light theme ya dark AMOLED theme select karein. Choice is browser mein save rahegi.</p><button class="btn secondary" onclick="setTheme(!document.body.classList.contains('dark'));settingsView()">${dark?'Light Theme Karo':'Dark Theme Karo'}</button></div>
+  <div class="glass setting-card"><h3>${icon('download')}Export Backup</h3><p>Download all school data as a JSON file. Take a backup at least once a week.</p>${can("settings","view")?`<button class="btn" onclick="exportData()">Export Backup</button>`:"<p class=muted>You do not have permission to export data.</p>"}</div>
+  <div class="glass setting-card"><h3>${icon('upload')}Import Backup</h3><p>Select a previously exported JSON backup file to restore the data.</p>${can("settings","add")||can("settings","edit")?`<label class="btn secondary" style="display:inline-block;margin:0">Import Backup<input type="file" accept=".json,application/json" hidden onchange="importData(event)"></label>`:"<p class=muted>You do not have permission to import data.</p>"}</div>
+  <div class="glass setting-card"><h3>${icon('theme')}Theme</h3><p>Select the light theme or the dark AMOLED theme. Your choice will be saved in this browser.</p><button class="btn secondary" onclick="setTheme(!document.body.classList.contains('dark'));settingsView()">${dark?'Use Light Theme':'Use Dark Theme'}</button></div>
   <div class="glass setting-card"><h3>${icon('administration')}School Information</h3><p><b>As-Siraat Public Higher Secondary School</b><br>As-Siraat Serving Humanity<br>Kotla Musa Khan Road, Ahmedpur East (District Bahawalpur)<br>Email: info@assiraatpublicschool.com<br>Contact: 0326 6660804</p></div>
-  <div class="glass setting-card"><h3>${icon('guide')}Demo Data</h3><p>Demo entries wapas lanay ya saara data clear karne ke options. Clear se pehle Export Backup lazmi lein.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn secondary" onclick="resetDemo()">Reset Demo Data</button><button class="btn danger" onclick="clearAll()">Clear All Data</button></div></div>
+  <div class="glass setting-card"><h3>${icon('guide')}Demo Data</h3><p>Options to restore demo entries or clear all data. Always take an Export Backup before clearing data.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn secondary" onclick="resetDemo()">Reset Demo Data</button><button class="btn danger" onclick="clearAll()">Clear All Data</button></div></div>
  </div>`;
 }
 function exportData(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(DB,null,2)],{type:"application/json"}));a.download="as-siraat-school-backup.json";a.click()}
-function importData(e){if(!can("settings","add")&&!can("settings","edit"))return alert("Import ka right nahi hai.");const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{DB=JSON.parse(t);Object.keys(MODULES).forEach(k=>{if(!Array.isArray(DB[k]))DB[k]=[]});if(!Array.isArray(DB.users))DB.users=[];if(!Array.isArray(DB.subjects)||!DB.subjects.length)DB.subjects=[...DEFAULT_SUBJECTS];save();render();alert("Backup import ho gaya.")}catch(err){alert("File sahi JSON backup nahi hai.")}})}
-function resetDemo(){if(!can("settings","del"))return alert("Is ka right nahi hai.");if(confirm("Demo data wapas la dein? Mojooda data khatam ho jayega.")){const users=DB.users||[];DB=demo();DB.users=users;save();render()}}
-function clearAll(){if(!can("settings","del"))return alert("Is ka right nahi hai.");if(confirm("Saara data clear kar dein? Pehle Export Backup le lein.")){Object.keys(MODULES).forEach(k=>DB[k]=[]);save();render()}}
+function importData(e){if(!can("settings","add")&&!can("settings","edit"))return alert("You do not have permission to import data.");const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{DB=JSON.parse(t);Object.keys(MODULES).forEach(k=>{if(!Array.isArray(DB[k]))DB[k]=[]});if(!Array.isArray(DB.users))DB.users=[];if(!Array.isArray(DB.subjects)||!DB.subjects.length)DB.subjects=[...DEFAULT_SUBJECTS];save();render();alert("Backup imported successfully.")}catch(err){alert("This file is not a valid JSON backup.")}})}
+function resetDemo(){if(!can("settings","del"))return alert("You do not have permission to do this.");if(confirm("Restore demo data? Current data will be removed.")){const users=DB.users||[];DB=demo();DB.users=users;save();render()}}
+function clearAll(){if(!can("settings","del"))return alert("You do not have permission to do this.");if(confirm("Clear all data? Please take an Export Backup first.")){Object.keys(MODULES).forEach(k=>DB[k]=[]);save();render()}}
 function printReport(title){const logo=document.querySelector(".brand-left img");if(logo)$("printLogo").src=logo.src;
  $("printTitle").textContent=title||"Report";$("printDate").textContent=new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
  const wide=!!document.querySelector("#content table");document.body.classList.toggle("print-wide",wide);
