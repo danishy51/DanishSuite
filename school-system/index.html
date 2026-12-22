@@ -373,6 +373,27 @@ img,svg{max-width:100%}
  .module-badge-mobile:before{content:"";width:8px;height:8px;border-radius:50%;background:#16a765}
 }
 @media(prefers-reduced-motion:reduce){.orbit-badge,.orbit-node,.login-art>svg,.module-detail-anim{animation:none!important}}
+
+/* Login animation polish: click-only detail, top-right badge, premium motion */
+.pill-tooltip{display:none!important}
+.login-pill{transition:background .35s cubic-bezier(.22,1,.36,1),border-color .35s cubic-bezier(.22,1,.36,1),box-shadow .35s cubic-bezier(.22,1,.36,1),transform .35s cubic-bezier(.22,1,.36,1)}
+.login-pill:hover,.login-pill:focus-visible{border-color:rgba(125,255,201,.55);background:rgba(255,255,255,.10);transform:translateY(-1px)}
+.login-pill.active{box-shadow:0 0 0 1px rgba(53,217,154,.55),0 10px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.18)}
+.module-detail-anim{animation:moduleDetailIn .55s cubic-bezier(.22,1,.36,1) both}
+@keyframes moduleDetailIn{from{opacity:0;transform:translateY(12px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.orbit-badge{top:-4px;right:0;left:auto;transform:none;font-size:13.5px;padding:9px 15px;background:linear-gradient(180deg,#ffffff,#eafff3);box-shadow:0 14px 30px rgba(0,0,0,.32),inset 0 1px 0 #fff;animation:orbitBadgeFloat 4.5s ease-in-out infinite}
+.orbit-badge.swap{animation:orbitBadgeFloat 4.5s ease-in-out infinite,badgeSwap .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes orbitBadgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes badgeSwap{from{opacity:0}to{opacity:1}}
+.orbit-node{width:38px;height:38px;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.06));border:1px solid rgba(160,255,215,.65);box-shadow:0 10px 22px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.35);backdrop-filter:blur(8px)}
+.orbit-node svg{width:18px;height:18px}
+.orbit-node.n1{top:0;right:36%;animation:nodeFloat 4.2s ease-in-out infinite}
+.orbit-node.n2{top:24%;right:0;animation:nodeFloat 5s ease-in-out .7s infinite}
+.orbit-node.n3{top:46%;right:20%;animation:nodeFloat 4.6s ease-in-out 1.3s infinite}
+@keyframes nodeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.login-art>svg{filter:drop-shadow(0 22px 34px rgba(0,0,0,.35));animation:artFloat 7s ease-in-out infinite}
+@keyframes artFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.orbit-badge,.orbit-node,.login-art>svg,.module-detail-anim{animation:none!important}}
 </style></head><body>
 
 <section id="login"><div class="login-wrap">
@@ -384,18 +405,18 @@ img,svg{max-width:100%}
   <p>Students, teachers, attendance, results, inventory and purchases — connected in one secure platform for your whole school.</p></div>
   <div class="login-main">
    <div class="module-pills"><span class="module-badge-mobile" id="loginModuleBadgeMobile">Dashboard</span><h3 id="loginModuleTitle">Dashboard</h3><p id="loginModuleDesc" aria-live="polite">Students, attendance, inventory and pending work for the day at a glance.</p><div class="pill-grid" id="loginPills"></div></div>
-   <div class="login-art" aria-hidden="true"><span class="orbit-badge" id="loginModuleBadge">Dashboard</span><span class="orbit-node n1" data-icon="students"></span><span class="orbit-node n2" data-icon="attendance"></span><span class="orbit-node n3" data-icon="results"></span><svg viewBox="0 0 560 360">
-    <circle cx="410" cy="70" r="105" fill="none" stroke="rgba(120,255,205,.35)" stroke-dasharray="3 7"/><circle cx="410" cy="70" r="68" fill="none" stroke="rgba(120,255,205,.25)"/>
-    <rect x="150" y="92" width="270" height="205" rx="18" fill="#0b4a3d" stroke="#2fbf8f" stroke-width="3"/>
+   <div class="login-art" aria-hidden="true"><span class="orbit-badge" id="loginModuleBadge">Dashboard</span><span class="orbit-node n1" data-icon="students"></span><span class="orbit-node n2" data-icon="attendance"></span><span class="orbit-node n3" data-icon="results"></span><svg viewBox="0 0 560 360"><defs><linearGradient id="dashGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e5c49"/><stop offset="1" stop-color="#07382d"/></linearGradient><linearGradient id="barGrad" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1d9e72"/><stop offset="1" stop-color="#4fe3ae"/></linearGradient><filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity="0.35"/></filter></defs>
+    <circle cx="410" cy="70" r="105" fill="none" stroke="rgba(120,255,205,.35)" stroke-dasharray="3 7"><animateTransform attributeName="transform" type="rotate" from="0 410 70" to="360 410 70" dur="46s" repeatCount="indefinite"/></circle><circle cx="410" cy="70" r="68" fill="none" stroke="rgba(120,255,205,.25)"/>
+    <rect x="150" y="92" width="270" height="205" rx="18" fill="url(#dashGrad)" stroke="#2fbf8f" stroke-width="3" filter="url(#softShadow)"/>
     <rect x="150" y="92" width="270" height="34" rx="18" fill="#08382e"/><circle cx="172" cy="109" r="6" fill="#ff6b6b"/><circle cx="192" cy="109" r="6" fill="#ffd166"/><circle cx="212" cy="109" r="6" fill="#2fbf8f"/>
-    <text x="285" y="116" text-anchor="middle" fill="#bff5dc" font-size="13" font-weight="700" letter-spacing="2">SCHOOL DASHBOARD</text>
-    <g fill="#35b98a"><rect x="180" y="230" width="28" height="42" rx="5"/><rect x="222" y="205" width="28" height="67" rx="5" opacity=".85"/><rect x="264" y="178" width="28" height="94" rx="5" opacity=".7"/><rect x="306" y="150" width="28" height="122" rx="5" opacity=".9"/></g>
+    <text x="238" y="114" fill="#bff5dc" font-size="12.5" font-weight="700" letter-spacing="2">SCHOOL DASHBOARD</text>
+    <g fill="url(#barGrad)"><rect x="180" y="230" width="28" height="42" rx="5"/><rect x="222" y="205" width="28" height="67" rx="5" opacity=".85"/><rect x="264" y="178" width="28" height="94" rx="5" opacity=".7"/><rect x="306" y="150" width="28" height="122" rx="5" opacity=".9"/></g>
     <path d="M178 218 L238 190 L292 205 L372 145" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/><path d="M352 142 h22 v22" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/>
     <g><circle cx="112" cy="205" r="24" fill="#f2c49b"/><path d="M78 310 q8-82 34-82 t34 82Z" fill="#e8f6f0"/><rect x="122" y="240" width="42" height="54" rx="5" fill="#fff" stroke="#2fbf8f" stroke-width="3"/><path d="M132 256h22M132 270h22M132 284h14" stroke="#087f4f" stroke-width="4" stroke-linecap="round"/></g>
     <g><circle cx="468" cy="205" r="24" fill="#c98d64"/><path d="M434 310 q8-82 34-82 t34 82Z" fill="#dff5e8"/><rect x="420" y="240" width="42" height="54" rx="5" fill="#fff" stroke="#2fbf8f" stroke-width="3"/><path d="M430 256h22M430 270h22" stroke="#087f4f" stroke-width="4" stroke-linecap="round"/></g>
     <g><rect x="238" y="300" width="96" height="14" rx="7" fill="#2fbf8f"/><path d="M258 314v28M314 314v28" stroke="#bff5dc" stroke-width="7" stroke-linecap="round"/></g>
     <g><circle cx="492" cy="118" r="27" fill="#1668dc"/><path d="M480 118l9 9 17-19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
-    <g><rect x="42" y="120" width="104" height="44" rx="12" fill="#fff"/><text x="94" y="140" text-anchor="middle" fill="#102a3a" font-size="15" font-weight="800">350+ Students</text><text x="94" y="156" text-anchor="middle" fill="#6b7d86" font-size="10">Nursery to 12th</text></g>
+    <g filter="url(#softShadow)"><rect x="12" y="106" width="142" height="60" rx="15" fill="#fff"/><text x="83" y="134" text-anchor="middle" fill="#0b2e24" font-size="19" font-weight="850">350+ Students</text><text x="83" y="155" text-anchor="middle" fill="#5b7268" font-size="11.5" font-weight="600">Nursery to 12th</text></g>
    </svg></div>
   </div>
   <div class="login-foot">Free quality education since 2012 • As-Siraat Serving Humanity</div>
@@ -546,7 +567,7 @@ const LOGIN_MODULES=[
 ["notices","Notices","Notices and circulars for staff, students and parents.","Use Notices / Circulars to record notices for staff, students, parents and teachers."],
 ["complaints","Complaints","IT, printer, CCTV and building complaints with live status.","Use Complaints to record IT, printer, CCTV, internet, building and other problems and track whether they are pending, in progress or resolved."],
 ["administration","Administration","User accounts, module rights, backup and system settings.","Administration covers user accounts, module rights, backup import/export, theme settings and overall system control. Only the administrator can create users and assign rights."]];
-let loginModuleIndex=0,loginRotateTimer=null,loginHovering=false;
+let loginModuleIndex=0,loginRotateTimer=null,loginPauseUntil=0;
 function showLoginModule(i,full){
  const m=LOGIN_MODULES[i];if(!m)return;
  loginModuleIndex=i;
@@ -560,15 +581,11 @@ function showLoginModule(i,full){
 function startLoginRotation(){
  stopLoginRotation();
  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- loginRotateTimer=setInterval(()=>{if(!loginHovering&&!document.hidden)showLoginModule((loginModuleIndex+1)%LOGIN_MODULES.length,false)},3000);
+ loginRotateTimer=setInterval(()=>{if(Date.now()>=loginPauseUntil&&!document.hidden)showLoginModule((loginModuleIndex+1)%LOGIN_MODULES.length,false)},3000);
 }
 function stopLoginRotation(){if(loginRotateTimer){clearInterval(loginRotateTimer);loginRotateTimer=null}}
-$("loginPills").innerHTML=LOGIN_MODULES.map((m,i)=>`<button type="button" class="login-pill${i===0?' active':''}" data-login-module="${i}" aria-label="${m[1]}: ${m[2]}" onmouseenter="showLoginModule(${i},false)" onfocus="showLoginModule(${i},false)" onclick="showLoginModule(${i},true)">${icon(m[0])}<span>${m[1]}</span><span class="pill-tooltip" role="tooltip">${m[2]}</span></button>`).join("");
-const loginPillsBox=$("loginPills");
-loginPillsBox.addEventListener("mouseenter",()=>{loginHovering=true});
-loginPillsBox.addEventListener("mouseleave",()=>{loginHovering=false;startLoginRotation()});
-loginPillsBox.addEventListener("focusin",()=>{loginHovering=true});
-loginPillsBox.addEventListener("focusout",()=>{loginHovering=false;startLoginRotation()});
+function clickLoginModule(i){showLoginModule(i,true);loginPauseUntil=Date.now()+7000}
+$("loginPills").innerHTML=LOGIN_MODULES.map((m,i)=>`<button type="button" class="login-pill${i===0?' active':''}" data-login-module="${i}" aria-label="${m[1]}" onclick="clickLoginModule(${i})">${icon(m[0])}<span>${m[1]}</span></button>`).join("");
 startLoginRotation();
 $("eyeBtn").onclick=()=>{const p=$("password");p.type=p.type==="password"?"text":"password";$("password").focus()};
 
