@@ -120,6 +120,23 @@ nav button.active{background:linear-gradient(135deg,#16a765,#087f4f);color:#fff;
 @media(max-width:1050px){.login-wrap{grid-template-columns:1.35fr 1fr}.login-main{grid-template-columns:1fr}.login-art{display:none}}
 @media(max-width:780px){.login-wrap{grid-template-columns:1fr}.login-side{order:-1;min-height:100svh;padding:22px 16px}.login-visual{padding:26px 20px}.login-brand{align-items:flex-start}.login-brand .logo-box{width:130px;height:72px}.login-hero{margin-top:28px}.pill-grid{grid-template-columns:1fr 1fr}header{flex-wrap:wrap}.brand-right{margin-left:0;text-align:left}nav{top:8px}}
 @media print{header,nav{display:none!important}}
+/* Login balance fix: content left-aligned, graphic never overlaps pills */
+.login-visual{align-items:stretch}
+.login-brand,.login-hero,.login-main,.login-foot{width:100%}
+.login-hero{margin-top:30px}
+.login-main{align-items:center;padding-top:18px}
+.module-pills{position:relative;z-index:3}
+.pill-grid svg{position:static;inset:auto}
+.login-art{min-height:0;position:relative;z-index:1}
+.login-art svg{position:static;inset:auto;width:min(470px,100%);height:auto}
+.login-brand .logo-box{overflow:hidden}
+.login-brand .logo-box img{width:100%;height:100%;object-fit:contain}
+.login-hero h1{font-size:clamp(40px,4.4vw,64px)}
+.pill-grid>span{padding:8px 11px}
+.pill-grid .nav-icon{border:0;padding:0;background:none;display:inline-grid}
+.pill-grid .nav-icon svg{width:17px;height:17px;position:static}
+.login-brand .logo-box{width:120px;height:92px;padding:6px}
+.login-brand .logo-box img{width:auto;height:80px;max-width:100%;object-fit:contain}
 </style></head><body>
 
 <section id="login"><div class="login-wrap">
@@ -237,7 +254,6 @@ setTheme(localStorage.getItem("asSiraatTheme")==="dark");
 $("loginForm").onsubmit=e=>{e.preventDefault();if($("username").value.trim()===LOGIN_USER&&$("password").value===LOGIN_PASS){sessionStorage.setItem("asSiraatLogin","1");showApp()}else $("loginErr").textContent="Username ya password ghalat hai."};
 function showApp(){$("login").style.display="none";$("app").style.display="block";renderNav();render()}
 function logout(){sessionStorage.removeItem("asSiraatLogin");location.reload()}
-if(sessionStorage.getItem("asSiraatLogin")==="1")showApp();
 
 const ICON_PATHS={
 dashboard:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
@@ -340,4 +356,5 @@ function importData(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{
 function resetDemo(){if(confirm("Demo data wapas la dein? Mojooda data khatam ho jayega.")){DB=demo();save();render()}}
 function clearAll(){if(confirm("Saara data clear kar dein? Pehle Export Backup le lein.")){Object.keys(MODULES).forEach(k=>DB[k]=[]);save();render()}}
 save();
+if(sessionStorage.getItem("asSiraatLogin")==="1")showApp();
 </script></body></html>
