@@ -346,6 +346,33 @@ img,svg{max-width:100%}
 }
 @media(max-width:340px){.pill-grid{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}}
 @media print{.pill-tooltip{display:none!important}}
+
+/* HMIS-style login animation: auto-rotating modules, hover highlight, orbit badge */
+.login-pill{cursor:pointer}
+.login-pill.active{background:linear-gradient(90deg,rgba(47,191,143,.42),rgba(47,191,143,.20));border-color:#35d99a;box-shadow:0 0 0 1px rgba(53,217,154,.55),0 8px 20px rgba(0,0,0,.22);color:#fff}
+.login-pill.active .nav-icon{color:#7dffc9}
+#loginModuleTitle,#loginModuleDesc{transition:opacity .25s ease,transform .25s ease}
+.module-detail-anim{animation:moduleDetailIn .45s ease both}
+@keyframes moduleDetailIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.login-art{position:relative}
+.orbit-badge{position:absolute;top:6%;right:4%;z-index:5;display:inline-flex;align-items:center;gap:7px;background:#fff;color:#0b4a3d;font-size:13px;font-weight:800;border-radius:999px;padding:8px 14px;box-shadow:0 12px 28px rgba(0,0,0,.30);white-space:nowrap;animation:orbitFloat 3.2s ease-in-out infinite}
+.orbit-badge:before{content:"";width:9px;height:9px;border-radius:50%;background:#16a765;box-shadow:0 0 0 4px rgba(22,167,101,.18)}
+.orbit-badge.swap{animation:orbitFloat 3.2s ease-in-out infinite,badgeSwap .4s ease both}
+@keyframes badgeSwap{from{opacity:0;transform:translateY(-8px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes orbitFloat{0%,100%{margin-top:0}50%{margin-top:-7px}}
+.orbit-node{position:absolute;z-index:4;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(125,255,201,.55);display:grid;place-items:center;color:#bff5dc;backdrop-filter:blur(4px)}
+.orbit-node svg{width:17px;height:17px}
+.orbit-node.n1{top:2%;right:34%;animation:orbitFloat 2.8s ease-in-out infinite}
+.orbit-node.n2{top:26%;right:1%;animation:orbitFloat 3.6s ease-in-out .5s infinite}
+.orbit-node.n3{top:44%;right:22%;animation:orbitFloat 3.1s ease-in-out 1s infinite}
+.login-art>svg{animation:artFloat 6s ease-in-out infinite}
+@keyframes artFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.module-badge-mobile{display:none}
+@media(max-width:1050px){
+ .module-badge-mobile{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#0b4a3d;font-size:12.5px;font-weight:800;border-radius:999px;padding:6px 12px;margin:0 0 10px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+ .module-badge-mobile:before{content:"";width:8px;height:8px;border-radius:50%;background:#16a765}
+}
+@media(prefers-reduced-motion:reduce){.orbit-badge,.orbit-node,.login-art>svg,.module-detail-anim{animation:none!important}}
 </style></head><body>
 
 <section id="login"><div class="login-wrap">
@@ -356,8 +383,8 @@ img,svg{max-width:100%}
   <div class="login-hero"><h1>Smarter Learning.<br><span class="green">Simpler</span> School<br>Management.</h1>
   <p>Students, teachers, attendance, results, inventory and purchases — connected in one secure platform for your whole school.</p></div>
   <div class="login-main">
-   <div class="module-pills"><h3 id="loginModuleTitle">Dashboard</h3><p id="loginModuleDesc" aria-live="polite">Students, attendance, inventory and pending work for the day at a glance. Hover over a module for a short description, or click it to see what it is used for.</p><div class="pill-grid" id="loginPills"></div></div>
-   <div class="login-art" aria-hidden="true"><svg viewBox="0 0 560 360">
+   <div class="module-pills"><span class="module-badge-mobile" id="loginModuleBadgeMobile">Dashboard</span><h3 id="loginModuleTitle">Dashboard</h3><p id="loginModuleDesc" aria-live="polite">Students, attendance, inventory and pending work for the day at a glance.</p><div class="pill-grid" id="loginPills"></div></div>
+   <div class="login-art" aria-hidden="true"><span class="orbit-badge" id="loginModuleBadge">Dashboard</span><span class="orbit-node n1" data-icon="students"></span><span class="orbit-node n2" data-icon="attendance"></span><span class="orbit-node n3" data-icon="results"></span><svg viewBox="0 0 560 360">
     <circle cx="410" cy="70" r="105" fill="none" stroke="rgba(120,255,205,.35)" stroke-dasharray="3 7"/><circle cx="410" cy="70" r="68" fill="none" stroke="rgba(120,255,205,.25)"/>
     <rect x="150" y="92" width="270" height="205" rx="18" fill="#0b4a3d" stroke="#2fbf8f" stroke-width="3"/>
     <rect x="150" y="92" width="270" height="34" rx="18" fill="#08382e"/><circle cx="172" cy="109" r="6" fill="#ff6b6b"/><circle cx="192" cy="109" r="6" fill="#ffd166"/><circle cx="212" cy="109" r="6" fill="#2fbf8f"/>
@@ -507,25 +534,42 @@ administration:'<path d="M12 3l8 3v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-3z"/>
 const icon=(k)=>`<span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[k]||ICON_PATHS.dashboard}</svg></span>`;
 document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=icon(el.dataset.icon)});
 const LOGIN_MODULES=[
-["dashboard","Dashboard","School overview at a glance.","The Dashboard shows total students, teachers, staff, today's attendance, inventory, purchases, pending complaints and other important school information in one place."],
-["students","Students","Class-wise student records.","Use Students to maintain class-wise student records with photos, roll numbers, sections, guardians, parent phone numbers and subjects. Students can be searched, filtered and sorted."],
-["teachers","Teachers","Teacher subjects and periods.","Use Teachers & Periods to record which teacher teaches which subject and classes, along with daily and weekly period counts."],
-["attendance","Attendance","Daily class attendance.","Use Attendance to mark students Present, Absent, on Leave or Late by date and class."],
-["results","Results","Exam marks and reports.","Use Results / Report to record exam marks, total marks and grades, and to print result reports."],
-["timetable","Timetable","Daily period schedule.","Use Timetable to manage the day, period, time, class, subject, teacher and room for every lesson."],
-["inventory","Inventory","School items and condition.","Use Inventory to track school items, quantities, locations and condition, including items that need repair."],
-["purchases","Purchases","Purchase and supplier records.","Use Purchases to record purchased items, quantities, total prices, dates, suppliers and who made each purchase."],
-["library","Library","Books and issue status.","Use Library to record books, authors, categories, quantities, shelf locations and issue status."],
-["notices","Notices","Notices and circulars.","Use Notices / Circulars to record notices for staff, students, parents and teachers."],
-["complaints","Complaints","Problems and their status.","Use Complaints to record IT, printer, CCTV, internet, building and other problems and track whether they are pending, in progress or resolved."],
-["administration","Administration","Users, rights and settings.","Administration covers user accounts, module rights, backup import/export, theme settings and overall system control. Only the administrator can create users and assign rights."]];
+["dashboard","Dashboard","Students, attendance, inventory and pending work for the day at a glance.","The Dashboard shows total students, teachers, staff, today's attendance, inventory, purchases, pending complaints and other important school information in one place."],
+["students","Students","Class-wise student records with photos, roll numbers and subjects.","Use Students to maintain class-wise student records with photos, roll numbers, sections, guardians, parent phone numbers and subjects. Students can be searched, filtered and sorted."],
+["teachers","Teachers","Teacher subjects, classes and daily period counts in one place.","Use Teachers & Periods to record which teacher teaches which subject and classes, along with daily and weekly period counts."],
+["attendance","Attendance","Mark daily attendance by class — present, absent, leave or late.","Use Attendance to mark students Present, Absent, on Leave or Late by date and class."],
+["results","Results","Record exam marks and grades, then print result reports.","Use Results / Report to record exam marks, total marks and grades, and to print result reports."],
+["timetable","Timetable","Day-wise period schedule with class, subject, teacher and room.","Use Timetable to manage the day, period, time, class, subject, teacher and room for every lesson."],
+["inventory","Inventory","Track school items, quantities, locations and repair condition.","Use Inventory to track school items, quantities, locations and condition, including items that need repair."],
+["purchases","Purchases","Purchase items, prices, dates and supplier records together.","Use Purchases to record purchased items, quantities, total prices, dates, suppliers and who made each purchase."],
+["library","Library","Library books, shelf locations and issue status at a glance.","Use Library to record books, authors, categories, quantities, shelf locations and issue status."],
+["notices","Notices","Notices and circulars for staff, students and parents.","Use Notices / Circulars to record notices for staff, students, parents and teachers."],
+["complaints","Complaints","IT, printer, CCTV and building complaints with live status.","Use Complaints to record IT, printer, CCTV, internet, building and other problems and track whether they are pending, in progress or resolved."],
+["administration","Administration","User accounts, module rights, backup and system settings.","Administration covers user accounts, module rights, backup import/export, theme settings and overall system control. Only the administrator can create users and assign rights."]];
+let loginModuleIndex=0,loginRotateTimer=null,loginHovering=false;
 function showLoginModule(i,full){
  const m=LOGIN_MODULES[i];if(!m)return;
+ loginModuleIndex=i;
  document.querySelectorAll("#loginPills .login-pill").forEach((el,j)=>el.classList.toggle("active",j===i));
- $("loginModuleTitle").textContent=m[1];
- $("loginModuleDesc").textContent=full?m[3]:m[2];
+ const title=$("loginModuleTitle"),desc=$("loginModuleDesc");
+ title.textContent=m[1];
+ desc.textContent=full?m[3]:m[2];
+ [title,desc].forEach(el=>{el.classList.remove("module-detail-anim");void el.offsetWidth;el.classList.add("module-detail-anim")});
+ ["loginModuleBadge","loginModuleBadgeMobile"].forEach(id=>{const b=$(id);if(!b)return;b.textContent=m[1];b.classList.remove("swap");void b.offsetWidth;b.classList.add("swap")});
 }
+function startLoginRotation(){
+ stopLoginRotation();
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ loginRotateTimer=setInterval(()=>{if(!loginHovering&&!document.hidden)showLoginModule((loginModuleIndex+1)%LOGIN_MODULES.length,false)},3000);
+}
+function stopLoginRotation(){if(loginRotateTimer){clearInterval(loginRotateTimer);loginRotateTimer=null}}
 $("loginPills").innerHTML=LOGIN_MODULES.map((m,i)=>`<button type="button" class="login-pill${i===0?' active':''}" data-login-module="${i}" aria-label="${m[1]}: ${m[2]}" onmouseenter="showLoginModule(${i},false)" onfocus="showLoginModule(${i},false)" onclick="showLoginModule(${i},true)">${icon(m[0])}<span>${m[1]}</span><span class="pill-tooltip" role="tooltip">${m[2]}</span></button>`).join("");
+const loginPillsBox=$("loginPills");
+loginPillsBox.addEventListener("mouseenter",()=>{loginHovering=true});
+loginPillsBox.addEventListener("mouseleave",()=>{loginHovering=false;startLoginRotation()});
+loginPillsBox.addEventListener("focusin",()=>{loginHovering=true});
+loginPillsBox.addEventListener("focusout",()=>{loginHovering=false;startLoginRotation()});
+startLoginRotation();
 $("eyeBtn").onclick=()=>{const p=$("password");p.type=p.type==="password"?"text":"password";$("password").focus()};
 
 function renderNav(){let h="";
