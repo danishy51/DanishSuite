@@ -6,4 +6,8 @@ Email: info@assiraatpublicschool.com • Contact: 0326 6660804
 
 Modules: Dashboard, Students, Teachers & Periods, Attendance, Results, Timetable, Inventory, Purchases, Notices, Complaints, Library, Admissions, Staff Directory, Parents Notifications, Data Entry Guide, Settings.
 
-Import/Export Backup and theme are in Settings. Data is saved in the browser localStorage. Use Export Backup regularly. Real multi-user security requires Firebase login/database later.
+Print reports ask for Landscape or Portrait before printing. Print output contains only the school header, report title/date and report data.
+
+Shared student records are loaded from `data.json` in this folder, so every visitor sees the same shared records. The included 400 students are demo/sample records only. Records added or edited in the website are saved in that browser's localStorage until an administrator downloads an updated `data.json` from Settings and commits it to this repository. The repository is public: do not publish real students' private phone numbers, addresses or photos in `data.json`. Real private, live multi-user records require Firebase with login and security rules.
+
+Import/Export Backup and theme are in Settings. Use Export Backup regularly.

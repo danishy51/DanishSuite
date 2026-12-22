@@ -436,6 +436,41 @@ img,svg{max-width:100%}
 @media(max-width:1050px){.hmis-orbit{width:340px;top:-60px;right:-70px}.orbit-badge{display:inline-flex}}
 @media(max-width:780px){.hmis-orbit{display:none}.orbit-badge{top:10px;right:10px;font-size:11.5px}.login-brand .logo-box{width:110px;height:76px}.module-detail{min-height:0}}
 @media(prefers-reduced-motion:reduce){.orbit-badge,.orbit-badge.swap{animation:none!important}}
+
+/* Print chooser, clean print, student avatars, shared GitHub data */
+.student-avatar{width:46px;height:46px;border-radius:14px;display:inline-grid;place-items:center;overflow:hidden;background:#e6f6ee;flex:none}
+.student-avatar svg{width:100%;height:100%;display:block}
+.print-choice{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,35,24,.55);backdrop-filter:blur(6px)}
+.print-choice.open{display:flex}
+.print-choice-card{width:min(440px,100%);padding:24px;background:#fff;color:#12352a;border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.30)}
+body.dark .print-choice-card{background:#111;color:#f2f2f2}
+.print-choice-card h3{margin:0 0 6px;font-size:22px}
+.print-orientation{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.print-orientation button{border:2px solid #bfe9d2;background:#f4fff8;color:#075f3c;border-radius:16px;padding:16px 10px;font-weight:800}
+body.dark .print-orientation button{background:#0a0a0a;color:#7ee2b0;border-color:#333}
+.print-orientation button.selected{border-color:#087f4f;background:#dcf7e8;box-shadow:0 8px 22px rgba(8,127,79,.18)}
+.print-orientation small{display:block;font-weight:600;margin-top:5px;color:#557a6b}
+.print-choice-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.shared-data-steps{margin:10px 0;padding-left:20px;line-height:1.55}
+.shared-data-steps li{margin:5px 0}
+@media(max-width:560px){.print-orientation{grid-template-columns:1fr}.student-avatar{width:40px;height:40px}}
+@media print{
+ .print-choice,#content>.module-title,#content>.module-desc,#content>.dashboard-title,#content>.dashboard-desc,#content .notice-demo,#content .record-count,#subjectsPanel,.subjects-panel,.toolbar,.no-print{display:none!important}
+ body{padding:10mm}
+ body.print-landscape{padding:9mm}
+ body.print-portrait{padding:10mm}
+ #printHeader h1{color:#000!important;white-space:nowrap}
+ body.print-landscape #printHeader h1{font-size:23px}
+ body.print-portrait #printHeader{gap:10px}
+ body.print-portrait #printHeader .plogo{width:56px;height:56px;border-radius:12px}
+ body.print-portrait #printHeader h1{font-size:14.5px;letter-spacing:0}
+ body.print-portrait #printHeader p{font-size:9.5px}
+ body.print-portrait #printHeader .pright{font-size:10px}
+ body.print-portrait #printTitle{font-size:14px}
+ body.print-portrait table{font-size:9px}
+ body.print-portrait th,body.print-portrait td{padding:4px 4px}
+ #printHeader{border-bottom:2px solid #000!important}
+}
 </style></head><body>
 
 <section id="login"><div class="login-wrap">
@@ -513,12 +548,24 @@ img,svg{max-width:100%}
  </div></form>
 </div></div>
 
+<div id="printChoice" class="print-choice no-print" role="dialog" aria-modal="true" aria-labelledby="printChoiceTitle">
+ <div class="print-choice-card">
+  <h3 id="printChoiceTitle">Print Report</h3>
+  <p class="muted" style="margin:0">Choose the page orientation, then print. Only the school header and report data will print.</p>
+  <div class="print-orientation">
+   <button type="button" id="printLandscapeBtn" onclick="selectPrintOrientation('landscape')">Landscape<small>Wide page — best for tables</small></button>
+   <button type="button" id="printPortraitBtn" onclick="selectPrintOrientation('portrait')">Portrait<small>Tall page — best for short reports</small></button>
+  </div>
+  <div class="print-choice-actions"><button type="button" class="btn secondary" onclick="closePrintChoice()">Cancel</button><button type="button" class="btn" onclick="confirmPrint()">Print</button></div>
+ </div>
+</div>
+
 <script>
 const LOGIN_USER="admin", LOGIN_PASS="assiraat123";
 const CLASSES=["Nursery","Prep","1","2","3","4","5","6","7","8","9","10","11","12"];
 const F=(k,l,t="text",o=null)=>({k,l,t,o});
 const MODULES={
- students:{title:"Students",icon:"🎓",desc:"Student records for every class, with photos and subjects. Find students using class or subject filters and sorting.",filter:"class",fields:[F("photo","Photo","photo"),F("name","Student Name"),F("roll","Roll No"),F("class","Class","select",CLASSES),F("section","Section"),F("gender","Gender","select",["Boy","Girl"]),F("father","Father / Guardian"),F("phone","Parent Phone"),F("address","Address"),F("subjects","Subjects","subjects"),F("admissionDate","Admission Date","date"),F("status","Status","select",["Active","Left","Passed Out"])]},
+ students:{title:"Students",icon:"🎓",desc:"Student records for every class, with photos and subjects. Search by name or roll number, or use class and subject filters.",filter:"class",fields:[F("photo","Photo","photo"),F("name","Student Name"),F("roll","Roll No"),F("class","Class","select",CLASSES),F("section","Section"),F("gender","Gender","select",["Boy","Girl"]),F("father","Father / Guardian"),F("phone","Parent Phone"),F("address","Address"),F("subjects","Subjects","subjects"),F("admissionDate","Admission Date","date"),F("status","Status","select",["Active","Left","Passed Out"])]},
  teachers:{title:"Teachers & Periods",icon:"👩‍🏫",desc:"See which teacher teaches which subject and class, with daily and weekly period counts.",fields:[F("name","Teacher Name"),F("subject","Subject"),F("classes","Classes Taught"),F("periodsDay","Periods / Day","number"),F("periodsWeek","Periods / Week","number"),F("qualification","Qualification"),F("phone","Phone"),F("email","Email","email")]},
  attendance:{title:"Attendance",icon:"✅",desc:"Mark daily attendance by date and class.",filter:"class",fields:[F("date","Date","date"),F("class","Class","select",CLASSES),F("student","Student Name / Roll"),F("status","Status","select",["Present","Absent","Leave","Late"]),F("remarks","Remarks")]},
  results:{title:"Results / Report",icon:"📊",desc:"Record exam marks, totals and grades, and print result reports.",filter:"class",fields:[F("student","Student Name / Roll"),F("class","Class","select",CLASSES),F("exam","Exam"),F("subject","Subject"),F("marks","Marks Obtained","number"),F("total","Total Marks","number"),F("grade","Grade"),F("remarks","Remarks")]},
@@ -533,8 +580,33 @@ const MODULES={
  parents:{title:"Parents Notifications",icon:"💬",desc:"Log messages and notifications sent to parents.",fields:[F("date","Date","date"),F("class","Class","select",CLASSES),F("channel","Channel","select",["WhatsApp","SMS","Call","Notice","Meeting"]),F("message","Message","textarea"),F("sentBy","Sent By"),F("status","Status","select",["Sent","Pending","Failed"])]}
 };
 const DEFAULT_SUBJECTS=["English","Urdu","Mathematics","Science","Computer","Islamiyat","Social Studies","Physics","Chemistry","Biology"];
+
+/* DEMO_STUDENTS_START */
+function demoStudents(){
+ const boyNames=["Muhammad Ahmed","Ali Hassan","Usman Tariq","Bilal Hussain","Hamza Shahid","Abdullah Khan","Ahmad Raza","Hassan Ali","Ibrahim Khalil","Yusuf Imran","Omar Farooq","Talha Mehmood","Saad Ahmed","Zain Ali","Arslan Khan","Fahad Iqbal","Shahzaib Aslam","Danish Ali","Waqas Ahmed","Imran Shahid","Adnan Tariq","Kashif Mehmood","Noman Ali","Sufyan Ahmed","Huzaifa Khan","Musa Imran","Rayyan Ali","Ayaan Hassan","Eesa Muhammad","Haroon Rashid"];
+ const girlNames=["Fatima Zahra","Ayesha Khan","Maryam Ahmed","Hafsa Tariq","Zainab Ali","Amna Shahid","Iqra Hussain","Mahnoor Fatima","Areeba Khan","Hira Aslam","Noor Fatima","Eman Ahmed","Laiba Tariq","Amina Khalid","Sana Iqbal","Rabia Mehmood","Khadija Noor","Anaya Ali","Hoorain Fatima","Maha Shahid","Alishba Khan","Zoya Ahmed","Aiza Tariq","Mehak Aslam","Nimra Hussain","Shanza Ali","Rida Fatima","Ayesha Noor","Fatima Ahmed","Maryam Khan"];
+ const fathers=["Muhammad Aslam","Abdul Rehman","Muhammad Iqbal","Allah Ditta","Muhammad Rafiq","Ghulam Mustafa","Muhammad Saleem","Abdul Majeed","Muhammad Ramzan","Haji Muhammad","Muhammad Ashraf","Abdul Rasheed","Muhammad Younas","Ghulam Rasool","Muhammad Hanif","Abdul Ghafoor","Muhammad Akram","Muhammad Sadiq","Abdul Hameed","Muhammad Nawaz"];
+ const counts=[34,32,32,30,30,28,28,28,28,28,28,26,24,24];
+ const rows=[];let serial=0;
+ CLASSES.forEach((cls,ci)=>{
+  for(let i=0;i<counts[ci];i++){
+   serial++;
+   const girl=(serial%5)<3;
+   const name=girl?girlNames[(serial*7+ci*3)%girlNames.length]:boyNames[(serial*11+ci*5)%boyNames.length];
+   let subjects;
+   if(ci<2)subjects=["English","Urdu","Mathematics","Science","Islamiyat"];
+   else if(ci<7)subjects=["English","Urdu","Mathematics","Science","Computer","Islamiyat","Social Studies"];
+   else if(ci<9)subjects=["English","Urdu","Mathematics","Science","Computer","Islamiyat"];
+   else if(ci<11)subjects=serial%2?["English","Urdu","Mathematics","Physics","Chemistry","Biology","Islamiyat"]:["English","Urdu","Mathematics","Physics","Chemistry","Computer","Islamiyat"];
+   else subjects=serial%3===0?["English","Urdu","Mathematics","Physics","Chemistry","Computer"]:serial%3===1?["English","Urdu","Biology","Chemistry","Physics"]:["English","Urdu","Mathematics","Computer","Social Studies"];
+   rows.push({id:100000+serial,name,roll:String(i+1).padStart(2,"0"),class:cls,section:i%2?"B":"A",gender:girl?"Girl":"Boy",father:fathers[(serial*3+ci)%fathers.length],phone:"0300-0000000",address:"Ahmedpur East (Demo)",admissionDate:"2026-04-01",status:"Active",subjects,photo:"",demo:true});
+  }
+ });
+ return rows;
+}
+/* DEMO_STUDENTS_END */
 function demo(){const d={subjects:[...DEFAULT_SUBJECTS]};Object.keys(MODULES).forEach(k=>d[k]=[]);
- d.students=[{id:1,name:"Demo Student 1",roll:"01",class:"5",section:"A",gender:"Girl",father:"Demo Guardian",phone:"0300-0000000",address:"Ahmedpur East",admissionDate:"2026-04-01",status:"Active",subjects:["English","Urdu","Mathematics","Science"],photo:""},{id:2,name:"Demo Student 2",roll:"02",class:"9",section:"A",gender:"Boy",father:"Demo Guardian",phone:"0300-0000000",address:"Ahmedpur East",admissionDate:"2026-04-01",status:"Active",subjects:["English","Mathematics","Physics","Chemistry","Computer"],photo:""}];
+ d.students=demoStudents();
  d.teachers=[{id:1,name:"Demo Teacher",subject:"Mathematics",classes:"9, 10",periodsDay:5,periodsWeek:30,qualification:"M.Sc",phone:"0300-0000000",email:"teacher@assiraatpublicschool.com"}];
  d.attendance=[{id:1,date:new Date().toISOString().slice(0,10),class:"5",student:"Demo Student 1 (01)",status:"Present",remarks:"Demo"}];
  d.results=[{id:1,student:"Demo Student 1",class:"5",exam:"Monthly Test",subject:"English",marks:42,total:50,grade:"A",remarks:"Demo"}];
@@ -549,7 +621,7 @@ function demo(){const d={subjects:[...DEFAULT_SUBJECTS]};Object.keys(MODULES).fo
  d.parents=[{id:1,date:"2026-12-22",class:"5",channel:"WhatsApp",message:"Demo parent notification",sentBy:"Admin",status:"Sent"}];
  return d}
 let DB;try{DB=JSON.parse(localStorage.getItem("asSiraatSMSv1"))||demo()}catch(e){DB=demo()}
-Object.keys(MODULES).forEach(k=>{if(!Array.isArray(DB[k]))DB[k]=[]});if(!Array.isArray(DB.users))DB.users=[];if(!Array.isArray(DB.users))DB.users=[];if(!Array.isArray(DB.subjects)||!DB.subjects.length)DB.subjects=[...DEFAULT_SUBJECTS];
+Object.keys(MODULES).forEach(k=>{if(!Array.isArray(DB[k]))DB[k]=[]});if(!Array.isArray(DB.users))DB.users=[];if(!Array.isArray(DB.subjects)||!DB.subjects.length)DB.subjects=[...DEFAULT_SUBJECTS];if(typeof DB.sharedVersion!=="number")DB.sharedVersion=0;if(typeof DB.localChanges!=="boolean")DB.localChanges=false;
 let current="dashboard",editing=null,editingUser=null;
 (DB.notices||[]).forEach(n=>{if(n.details==="\u0059\u0065\u0020\u0064\u0065\u006d\u006f\u0020\u006e\u006f\u0074\u0069\u0063\u0065\u0020\u0068\u0061\u0069\u002e\u0020\u0041\u0073\u0061\u006c\u0020\u006e\u006f\u0074\u0069\u0063\u0065\u0020\u0079\u0061\u0068\u0061\u006e\u0020\u0061\u0064\u0064\u0020\u006b\u0061\u0072\u0065\u0069\u006e\u002e")n.details="This is a demo notice. Add the actual notice here."});
 const TAB_LIST=[["dashboard","Dashboard"],...Object.entries(MODULES).map(([k,m])=>[k,m.title]),["guide","Data Entry Guide"],["settings","Settings"]];
@@ -558,7 +630,8 @@ function currentUser(){const u=sessionStorage.getItem("asSiraatUser")||"";if(u==
 function can(tab,action="view"){const u=currentUser();if(!u)return false;if(u.admin)return true;return !!(u.rights[tab]&&u.rights[tab][action])}
 function firstAllowedTab(){const t=TAB_LIST.find(([k])=>can(k));return t?t[0]:"dashboard"}
 const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function save(){localStorage.setItem("asSiraatSMSv1",JSON.stringify(DB))}
+function save(){try{localStorage.setItem("asSiraatSMSv1",JSON.stringify(DB))}catch(e){}}
+function markChanged(){DB.localChanges=true;save()}
 function setTheme(dark){document.body.classList.toggle("dark",dark);localStorage.setItem("asSiraatTheme",dark?"dark":"light")}
 setTheme(localStorage.getItem("asSiraatTheme")==="dark");
 
@@ -644,14 +717,14 @@ function dashboard(){const today=new Date().toISOString().slice(0,10),att=DB.att
  const present=att.filter(a=>a.status==="Present").length,absent=att.filter(a=>a.status==="Absent").length;
  const purchaseTotal=DB.purchases.reduce((s,p)=>s+(+p.price||0),0),invQty=DB.inventory.reduce((s,p)=>s+(+p.qty||0),0);
  const cards=[["Students",DB.students.length],["Teachers",DB.teachers.length],["Staff",DB.staff.length],["Present Today",present],["Absent Today",absent],["Inventory Items",invQty],["Purchases (Rs)",purchaseTotal.toLocaleString()],["Pending Complaints",DB.complaints.filter(c=>c.status!=="Resolved").length],["Library Books",DB.library.reduce((s,b)=>s+(+b.qty||0),0)],["Admissions Pending",DB.admissions.filter(a=>a.status==="Pending").length],["Subjects",DB.subjects.length]];
- $("content").innerHTML=`<h2>Dashboard</h2><p class="muted">As-Siraat Public Higher Secondary School, Ahmedpur East — free education, Nursery to 12th, 350+ students. School timing: Monday–Saturday 7:00 AM–4:00 PM.</p>
- <p class="notice-demo"><b>Demo data:</b> The system starts with demo entries only so you can understand how it works. Delete the demo entries before adding actual data. Data is saved in this browser's local storage, so always take an Export Backup from Settings.</p>
+ $("content").innerHTML=`<h2 class="dashboard-title">Dashboard</h2><p class="muted dashboard-desc">As-Siraat Public Higher Secondary School, Ahmedpur East — free education, Nursery to 12th, 350+ students. School timing: Monday–Saturday 7:00 AM–4:00 PM.</p>
+ <p class="notice-demo"><b>Demo data:</b> 400 sample students (girls and boys, Nursery to Class 12) are loaded from the shared GitHub data file so every visitor sees the same demo records. Changes you add or edit here are saved in this browser only. See Settings → Shared GitHub Data for how to publish an updated data file, and always take an Export Backup.</p>
  <div class="cards">${cards.map(c=>`<div class="glass card"><b>${esc(c[1])}</b><span>${esc(c[0])}</span></div>`).join("")}</div>
  <h3>Latest Notices</h3>${DB.notices.slice(-3).reverse().map(n=>`<p><span class="badge">${esc(n.date)}</span> <b>${esc(n.title)}</b> — ${esc(n.details)}</p>`).join("")||"<p class='muted'>No notices yet.</p>"}
  <div class="toolbar no-print"><button class="btn secondary" onclick="printReport('Dashboard Report')">Print Dashboard</button>${can("settings")?`<button class="btn" onclick="go('settings')">Settings / Backup</button>`:""}</div>`}
 function moduleView(k){const m=MODULES[k];
- $("content").innerHTML=`<h2>${icon(k)}${m.title}</h2><p class="muted">${m.desc}</p>
- <div class="toolbar no-print"><input id="q" placeholder="Search..." oninput="drawTable('${k}')">
+ $("content").innerHTML=`<h2 class="module-title">${icon(k)}${m.title}</h2><p class="muted module-desc">${m.desc}</p>${k==="students"?'<p class="notice-demo no-print"><b>Demo records:</b> The 400 students are sample data with avatar photos. Search by roll number, name, class or subject.</p>':""}
+ <div class="toolbar no-print"><input id="q" placeholder="${k==='students'?'Search by name, roll number, class...':'Search...'}" oninput="drawTable('${k}')">${k==="students"?'<input id="rollSearch" placeholder="Roll No" inputmode="numeric" style="flex:0 1 130px;min-width:110px" oninput="drawTable(\'students\')">':""}
  ${m.filter?`<select id="filter" onchange="drawTable('${k}')"><option value="">All Classes</option>${CLASSES.map(c=>`<option>${c}</option>`).join("")}</select>`:""}
  ${k==="students"?`<select id="subjectFilter" onchange="drawTable('students')"><option value="">All Subjects</option>${DB.subjects.map(x=>`<option>${esc(x)}</option>`).join("")}</select>
  <select id="sortBy" onchange="drawTable('students')"><option value="name">Sort: Name A-Z</option><option value="roll">Sort: Roll No</option><option value="class">Sort: Class</option><option value="subject">Sort: Subject</option></select>
@@ -663,17 +736,24 @@ function toggleSubjectsPanel(){const el=$("subjectsPanel");if(!el)return;if(el.i
  el.innerHTML=`<div class="glass subjects-panel no-print"><h3 style="margin:0">Subjects List</h3><p class="muted" style="margin:6px 0 0">Add a new subject or remove an existing one. This same list appears in the student form and subject filter.</p>
  <div class="chips">${DB.subjects.map(x=>`<span class="subject-chip">${esc(x)}<button type="button" title="Remove" onclick="removeSubject('${esc(x).replace(/'/g,"\\'")}')">×</button></span>`).join("")}</div>
  <div style="display:flex;gap:10px;flex-wrap:wrap"><input id="newSubject" placeholder="New subject name" style="flex:1;min-width:180px;width:auto"><button class="btn" type="button" onclick="addSubjectFromPanel()">Add Subject</button></div></div>`}
-function addSubject(name){name=String(name||"").trim();if(!name)return false;if(DB.subjects.some(x=>x.toLowerCase()===name.toLowerCase()))return false;DB.subjects.push(name);DB.subjects.sort((a,b)=>a.localeCompare(b));save();return true}
+function addSubject(name){name=String(name||"").trim();if(!name)return false;if(DB.subjects.some(x=>x.toLowerCase()===name.toLowerCase()))return false;DB.subjects.push(name);DB.subjects.sort((a,b)=>a.localeCompare(b));markChanged();return true}
 function addSubjectFromPanel(){if(!can("students","edit"))return alert("You do not have permission to change subjects.");if(addSubject($("newSubject").value)){moduleView("students");toggleSubjectsPanel()}else alert("This subject already exists or the name is empty.")}
-function removeSubject(name){if(!can("students","edit"))return alert("You do not have permission to change subjects.");if(!confirm("Remove "+name+" from the subject list? The subject already saved in student records will remain unchanged."))return;DB.subjects=DB.subjects.filter(x=>x!==name);save();moduleView("students");toggleSubjectsPanel()}
-function cellHtml(x,r){if(x.k==="photo")return r.photo?`<img class="student-photo" src="${r.photo}" alt="">`:`<span class="student-photo-fallback">${esc((r.name||"?").trim().charAt(0).toUpperCase())}</span>`;
+function removeSubject(name){if(!can("students","edit"))return alert("You do not have permission to change subjects.");if(!confirm("Remove "+name+" from the subject list? The subject already saved in student records will remain unchanged."))return;DB.subjects=DB.subjects.filter(x=>x!==name);markChanged();moduleView("students");toggleSubjectsPanel()}
+function avatarHtml(r){const girl=String(r.gender||"").toLowerCase()==="girl";const initial=esc((r.name||"?").trim().charAt(0).toUpperCase());
+ const skin="#f2c49b",hair=girl?"#4a2c1a":"#20242a",shirt=girl?"#c94f7c":"#087f4f",bg=girl?"#ffe3ee":"#dcf7e8";
+ const hairShape=girl?`<path d="M14 42c-3-16 2-30 14-30s17 14 14 30l-6 3c1-12-1-20-8-20s-9 8-8 20z" fill="${hair}"/>`:`<path d="M15 27c1-10 6-15 13-15s12 5 13 15c-4-5-8-7-13-7s-9 2-13 7z" fill="${hair}"/>`;
+ return `<span class="student-avatar" title="${girl?"Girl":"Boy"} demo avatar" aria-label="${girl?"Girl":"Boy"} avatar"><svg viewBox="0 0 56 56" role="img"><rect width="56" height="56" fill="${bg}"/>${hairShape}<circle cx="28" cy="27" r="12" fill="${skin}"/><circle cx="23.5" cy="26" r="1.6" fill="#222"/><circle cx="32.5" cy="26" r="1.6" fill="#222"/><path d="M23 32c3 3 7 3 10 0" stroke="#8a4b2a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M10 56c2-10 9-15 18-15s16 5 18 15z" fill="${shirt}"/><text x="28" y="53" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${initial}</text></svg></span>`}
+function cellHtml(x,r){if(x.k==="photo")return r.photo?`<img class="student-photo" src="${r.photo}" alt="">`:avatarHtml(r);
  if(x.k==="subjects"){const arr=Array.isArray(r.subjects)?r.subjects:(r.subjects?[r.subjects]:[]);return arr.length?`<span class="subject-badges">${arr.map(v=>`<span class="badge">${esc(v)}</span>`).join("")}</span>`:"-"}
  if(x.k==="status"||x.k==="condition")return `<span class="badge">${esc(r[x.k])}</span>`;return esc(r[x.k])}
-function drawTable(k){const m=MODULES[k],q=($("q")?.value||"").toLowerCase(),f=$("filter")?.value||"";
- let rows=DB[k].filter(r=>(!f||String(r[m.filter])===f)&&JSON.stringify(r).toLowerCase().includes(q));
+function drawTable(k){const m=MODULES[k],q=($("q")?.value||"").trim().toLowerCase(),f=$("filter")?.value||"";
+ let rows=DB[k].filter(r=>{if(f&&String(r[m.filter])!==f)return false;if(!q)return true;
+  if(k==="students"){const hay=[r.name,r.roll,String(r.roll||"").replace(/^0+/,""),r.class,r.section,r.gender,r.father,(r.subjects||[]).join(" ")].join(" ").toLowerCase();return q.split(/\s+/).every(part=>hay.includes(part))}
+  return JSON.stringify(r).toLowerCase().includes(q)});
+ if(k==="students"){const rq=($("rollSearch")?.value||"").trim().toLowerCase().replace(/^0+/,"");if(rq)rows=rows.filter(r=>String(r.roll||"").toLowerCase().replace(/^0+/,"").includes(rq))}
  if(k==="students"){const sf=$("subjectFilter")?.value||"";if(sf)rows=rows.filter(r=>(Array.isArray(r.subjects)?r.subjects:[]).includes(sf));
   const sort=$("sortBy")?.value||"name";rows=[...rows].sort((a,b)=>sort==="roll"?String(a.roll||"").localeCompare(String(b.roll||""),undefined,{numeric:true}):sort==="class"?(CLASSES.indexOf(String(a.class))-CLASSES.indexOf(String(b.class)))||String(a.name||"").localeCompare(String(b.name||"")):sort==="subject"?String((a.subjects||[])[0]||"").localeCompare(String((b.subjects||[])[0]||""))||String(a.name||"").localeCompare(String(b.name||"")):String(a.name||"").localeCompare(String(b.name||"")))}
- $("tableBox").innerHTML=`<p class="muted">${rows.length} record(s)</p><div class="tablewrap"><table><thead><tr>${m.fields.map(x=>`<th class="${k==="students"&&(x.k==="photo"||x.k==="address"||x.k==="subjects")?"no-print-col":""}">${x.l}</th>`).join("")}<th class="no-print">Actions</th></tr></thead>
+ $("tableBox").innerHTML=`<p class="muted record-count no-print">${rows.length} record(s)</p><div class="tablewrap"><table><thead><tr>${m.fields.map(x=>`<th class="${k==="students"&&(x.k==="photo"||x.k==="address"||x.k==="subjects")?"no-print-col":""}">${x.l}</th>`).join("")}<th class="no-print">Actions</th></tr></thead>
  <tbody>${rows.map(r=>`<tr>${m.fields.map(x=>`<td class="${k==="students"&&(x.k==="photo"||x.k==="address"||x.k==="subjects")?"no-print-col":""}">${cellHtml(x,r)}</td>`).join("")}
  <td class="no-print" style="white-space:nowrap">${can(k,"edit")?`<button class="btn secondary small" onclick="openForm('${k}',${r.id})">Edit</button>`:""} ${can(k,"del")?`<button class="btn danger small" onclick="del('${k}',${r.id})">Delete</button>`:""}</td></tr>`).join("")||`<tr><td colspan="${m.fields.length+1}">No record found. Use “Add New” to add the first record.</td></tr>`}</tbody></table></div>`}
 let pendingPhoto="";
@@ -697,9 +777,9 @@ function handlePhoto(e){const f=e.target.files[0];if(!f)return;const img=new Ima
 $("recordForm").onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);const data=Object.fromEntries(fd.entries());
  if(editing.k==="students"){data.subjects=fd.getAll("subjects");data.photo=pendingPhoto}
  if(editing.id){Object.assign(DB[editing.k].find(x=>x.id===editing.id),data)}else DB[editing.k].push({id:Date.now(),...data});
- save();closeModal();render()};
-function del(k,id){if(!can(k,"del")){alert("You do not have permission to delete records.");return}if(confirm("Delete this record?")){DB[k]=DB[k].filter(x=>x.id!==id);save();render()}}
-function guide(){$("content").innerHTML=`<h2>🧑‍💻 Data Entry Guide</h2><p class="muted">Step-by-step instructions for the data entry operator.</p><ol class="guide">
+ markChanged();closeModal();render()};
+function del(k,id){if(!can(k,"del")){alert("You do not have permission to delete records.");return}if(confirm("Delete this record?")){DB[k]=DB[k].filter(x=>x.id!==id);markChanged();render()}}
+function guide(){$("content").innerHTML=`<h2 class="module-title">🧑‍💻 Data Entry Guide</h2><p class="muted module-desc">Step-by-step instructions for the data entry operator.</p><div class="toolbar no-print"><button class="btn secondary" onclick="printReport('Data Entry Guide')">Print Guide</button></div><ol class="guide">
  <li><b>Sign in</b> and check total students, attendance and pending work on the Dashboard.</li>
  <li><b>Students:</b> When a new student joins, go to Students → Add New. Upload a photo and enter the name, roll number, class, section, guardian, parent phone number and subjects. A new subject can be added from the same form or through Manage Subjects. Use the class filter, subject filter and sorting to find students.</li>
  <li><b>Teachers & Periods:</b> Keep every teacher's subject, classes and daily/weekly periods updated. When the timetable changes, update both places.</li>
@@ -710,7 +790,7 @@ function guide(){$("content").innerHTML=`<h2>🧑‍💻 Data Entry Guide</h2><p
  <li><b>Notices & Parents:</b> First record the notice in Notices, then log it in Parents Notifications after sending it to parents by WhatsApp or SMS.</li>
  <li><b>Complaints:</b> Add a complaint as soon as a problem is reported, and set its status to Resolved when it is fixed.</li>
  <li><b>Library / Admissions / Staff:</b> Update book issues/returns, new admissions and staff changes on the same day.</li>
- <li><b>Backup is essential:</b> At least once a week, use Export Backup in Settings and keep the file in a safe place. Data is currently saved in this browser; clearing browser data may remove the records.</li>
+ <li><b>Backup and shared data:</b> At least once a week, use Export Backup in Settings and keep the file in a safe place. Records added or edited in this website are saved in this browser only. The shared demo students come from the GitHub data file; to publish updated shared records, follow Settings → Shared GitHub Data. Real live records for every user will require Firebase.</li>
  <li><b>If a mistake is made,</b> correct it with Edit. Use Delete only after confirming carefully.</li></ol>
  <p class="notice-demo">Real multi-user security and shared data across all computers will require a Firebase login/database later. For now, this system is for demonstration and initial use by one operator/computer.</p>`}
 
@@ -734,8 +814,8 @@ function saveUser(){const un=$("newUsername").value.trim(),pw=$("newPassword").v
   if(rights[k].add||rights[k].edit||rights[k].del)rights[k].view=true});
  if(editingUser){const u=DB.users.find(x=>x.username===editingUser);u.username=un;u.fullName=fn;if(pw)u.password=pw;u.rights=rights}
  else DB.users.push({username:un,password:pw,fullName:fn,rights});
- editingUser=null;save();settingsView();alert("User saved. This user can now sign in with this username and password.")}
-function deleteUser(un){if(!confirm("Delete user "+un+"?"))return;DB.users=DB.users.filter(x=>x.username!==un);if(editingUser===un)editingUser=null;save();settingsView()}
+ editingUser=null;markChanged();settingsView();alert("User saved. This user can now sign in with this username and password.")}
+function deleteUser(un){if(!confirm("Delete user "+un+"?"))return;DB.users=DB.users.filter(x=>x.username!==un);if(editingUser===un)editingUser=null;markChanged();settingsView()}
 function usersCardHtml(){const u=currentUser();if(!u||!u.admin)return `<div class="glass setting-card users-card"><h3>${icon('user')}Users & Rights</h3><p>Only the <b>administrator</b> can create new users and assign rights. Your username: <b>${esc(u?u.username:"")}</b></p></div>`;
  const editing=editingUser?(DB.users||[]).find(x=>x.username===editingUser):null;
  return `<div class="glass setting-card users-card"><h3>${icon('user')}<span id="userFormTitle">${editing?"Edit User: "+esc(editing.username):"Add New User"}</span></h3>
@@ -758,6 +838,17 @@ function settingsView(){
  const dark=document.body.classList.contains("dark");
  $("content").innerHTML=`<h2>${icon('settings')}Settings</h2><p class="muted">Import, Export Backup, theme and data settings are available here.</p>
  <div class="settings-grid">${usersCardHtml()}
+  <div class="glass setting-card" style="grid-column:1/-1"><h3>${icon('students')}Shared GitHub Data</h3>
+  <p><b>How sharing works now:</b> This website loads the shared student records from <b>school-system/data.json</b> in the GitHub repository <b>danishy51/DanishSuite</b>, so everyone who opens the link sees the same shared records. Records added or edited on this page are saved in <b>this browser only</b> until an administrator publishes an updated data file. A website cannot safely write to GitHub by itself, because that would require putting a GitHub token inside the public website.</p>
+  <ol class="shared-data-steps">
+   <li>Make the changes here, then click <b>Download data.json for GitHub</b>.</li>
+   <li>Sign in to GitHub and open <b>danishy51/DanishSuite → school-system → data.json</b>.</li>
+   <li>Replace that file with the downloaded <b>data.json</b> and commit the change.</li>
+   <li>After GitHub Pages updates, other visitors will load the new shared records. If a browser already has its own local changes, use <b>Load Shared GitHub Data</b> below to replace its student list with the shared list.</li>
+  </ol>
+  <p class="notice-demo"><b>Privacy warning:</b> The DanishSuite repository is public. Do not publish real students' phone numbers, addresses or photos in data.json. Use demo or non-sensitive records only. Real private records that update live for every user require Firebase with login and security rules.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="downloadGithubData()">Download data.json for GitHub</button><button class="btn secondary" onclick="loadSharedData(true)">Load Shared GitHub Data</button></div>
+  <p class="muted" id="sharedDataStatus" style="margin-bottom:0">Shared data version loaded in this browser: ${DB.sharedVersion||0}. ${DB.localChanges?"This browser has local changes that are not published to GitHub.":"No unpublished local changes are marked in this browser."}</p></div>
   <div class="glass setting-card"><h3>${icon('download')}Export Backup</h3><p>Download all school data as a JSON file. Take a backup at least once a week.</p>${can("settings","view")?`<button class="btn" onclick="exportData()">Export Backup</button>`:"<p class=muted>You do not have permission to export data.</p>"}</div>
   <div class="glass setting-card"><h3>${icon('upload')}Import Backup</h3><p>Select a previously exported JSON backup file to restore the data.</p>${can("settings","add")||can("settings","edit")?`<label class="btn secondary" style="display:inline-block;margin:0">Import Backup<input type="file" accept=".json,application/json" hidden onchange="importData(event)"></label>`:"<p class=muted>You do not have permission to import data.</p>"}</div>
   <div class="glass setting-card"><h3>${icon('theme')}Theme</h3><p>Select the light theme or the dark AMOLED theme. Your choice will be saved in this browser.</p><button class="btn secondary" onclick="setTheme(!document.body.classList.contains('dark'));settingsView()">${dark?'Use Light Theme':'Use Dark Theme'}</button></div>
@@ -766,16 +857,59 @@ function settingsView(){
  </div>`;
 }
 function exportData(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(DB,null,2)],{type:"application/json"}));a.download="as-siraat-school-backup.json";a.click()}
-function importData(e){if(!can("settings","add")&&!can("settings","edit"))return alert("You do not have permission to import data.");const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{DB=JSON.parse(t);Object.keys(MODULES).forEach(k=>{if(!Array.isArray(DB[k]))DB[k]=[]});if(!Array.isArray(DB.users))DB.users=[];if(!Array.isArray(DB.subjects)||!DB.subjects.length)DB.subjects=[...DEFAULT_SUBJECTS];save();render();alert("Backup imported successfully.")}catch(err){alert("This file is not a valid JSON backup.")}})}
-function resetDemo(){if(!can("settings","del"))return alert("You do not have permission to do this.");if(confirm("Restore demo data? Current data will be removed.")){const users=DB.users||[];DB=demo();DB.users=users;save();render()}}
-function clearAll(){if(!can("settings","del"))return alert("You do not have permission to do this.");if(confirm("Clear all data? Please take an Export Backup first.")){Object.keys(MODULES).forEach(k=>DB[k]=[]);save();render()}}
-function printReport(title){const logo=document.querySelector(".brand-left img");if(logo)$("printLogo").src=logo.src;
- $("printTitle").textContent=title||"Report";$("printDate").textContent=new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
- const wide=!!document.querySelector("#content table");document.body.classList.toggle("print-wide",wide);
+function importData(e){if(!can("settings","add")&&!can("settings","edit"))return alert("You do not have permission to import data.");const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{DB=JSON.parse(t);Object.keys(MODULES).forEach(k=>{if(!Array.isArray(DB[k]))DB[k]=[]});if(!Array.isArray(DB.users))DB.users=[];if(!Array.isArray(DB.subjects)||!DB.subjects.length)DB.subjects=[...DEFAULT_SUBJECTS];DB.localChanges=true;save();render();alert("Backup imported successfully.")}catch(err){alert("This file is not a valid JSON backup.")}})}
+function resetDemo(){if(!can("settings","del"))return alert("You do not have permission to do this.");if(confirm("Restore demo data? Current data will be removed.")){const users=DB.users||[];DB=demo();DB.users=users;DB.sharedVersion=1;DB.localChanges=false;save();render()}}
+function clearAll(){if(!can("settings","del"))return alert("You do not have permission to do this.");if(confirm("Clear all data? Please take an Export Backup first.")){Object.keys(MODULES).forEach(k=>DB[k]=[]);markChanged();render()}}
+function isDemoStudent(r){return !!r&&(r.demo===true||/^Demo Student \d+$/.test(String(r.name||"")))}
+async function fetchSharedData(){const res=await fetch("data.json?v="+Date.now(),{cache:"no-store"});if(!res.ok)throw new Error("Shared data file could not be loaded.");const data=await res.json();if(!data||!Array.isArray(data.students))throw new Error("Shared data file is not valid.");return data}
+async function loadSharedData(force=false){
+ try{
+  const data=await fetchSharedData();
+  const onlyDemo=!DB.students.length||DB.students.every(isDemoStudent);
+  if(force){
+   if(!confirm("Load shared GitHub data? This will replace the student list and subjects in this browser with the shared GitHub records. Export a backup first if needed."))return;
+  }else if(DB.localChanges||!onlyDemo||Number(data.version||0)<=Number(DB.sharedVersion||0)){
+   return;
+  }
+  DB.students=data.students;
+  if(Array.isArray(data.subjects)&&data.subjects.length)DB.subjects=data.subjects;
+  DB.sharedVersion=Number(data.version||1);
+  DB.localChanges=false;
+  save();
+  if($("app").style.display==="block")render();
+  if(force)alert("Shared GitHub data loaded: "+DB.students.length+" student record(s).");
+ }catch(e){
+  if(force)alert(e.message||"Shared GitHub data could not be loaded.");
+  else if((!DB.students.length||DB.students.every(isDemoStudent))&&DB.students.length!==400){DB.students=demoStudents();DB.sharedVersion=1;save();if($("app").style.display==="block")render()}
+ }
+}
+function downloadGithubData(){
+ const data={version:Number(DB.sharedVersion||1)+1,demo:DB.students.length>0&&DB.students.every(isDemoStudent),label:"Shared student records for As-Siraat Public Higher Secondary School. Public file: do not include private phone numbers, addresses or photos.",updatedAt:new Date().toISOString(),subjects:DB.subjects,students:DB.students};
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.download="data.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ alert("data.json downloaded. Upload/replace school-system/data.json in the danishy51/DanishSuite GitHub repository and commit it so other visitors can load these shared records.");
+}
+let pendingPrintTitle="Report",printOrientation="landscape";
+function selectPrintOrientation(o){printOrientation=o==="portrait"?"portrait":"landscape";
+ $("printLandscapeBtn").classList.toggle("selected",printOrientation==="landscape");
+ $("printPortraitBtn").classList.toggle("selected",printOrientation==="portrait")}
+function printReport(title){pendingPrintTitle=title||"Report";
+ selectPrintOrientation(document.querySelector("#content table")?"landscape":"portrait");
+ $("printChoice").classList.add("open")}
+function closePrintChoice(){$("printChoice").classList.remove("open")}
+function confirmPrint(){
+ const logo=document.querySelector(".brand-left img");if(logo)$("printLogo").src=logo.src;
+ $("printTitle").textContent=pendingPrintTitle;
+ $("printDate").textContent=new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
+ document.body.classList.toggle("print-landscape",printOrientation==="landscape");
+ document.body.classList.toggle("print-portrait",printOrientation==="portrait");
+ document.body.classList.toggle("print-wide",printOrientation==="landscape");
  let ps=document.getElementById("printPageStyle");if(!ps){ps=document.createElement("style");ps.id="printPageStyle";document.head.appendChild(ps)}
- ps.textContent=wide?"@page{size:A4 landscape;margin:0}":"@page{size:A4 portrait;margin:0}";
- window.print()}
-window.addEventListener("afterprint",()=>document.body.classList.remove("print-wide"));
+ ps.textContent="@page{size:A4 "+printOrientation+";margin:0}";
+ closePrintChoice();
+ setTimeout(()=>window.print(),60);
+}
+window.addEventListener("afterprint",()=>document.body.classList.remove("print-wide","print-landscape","print-portrait"));
+loadSharedData(false);
 save();
 function ensureApp(){if(sessionStorage.getItem("asSiraatLogin")==="1"){if($("app").style.display!=="block"||!$("content").innerHTML.trim())showApp()}}
 ensureApp();
