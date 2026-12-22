@@ -394,6 +394,24 @@ img,svg{max-width:100%}
 .login-art>svg{filter:drop-shadow(0 22px 34px rgba(0,0,0,.35));animation:artFloat 7s ease-in-out infinite}
 @keyframes artFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @media(prefers-reduced-motion:reduce){.orbit-badge,.orbit-node,.login-art>svg,.module-detail-anim{animation:none!important}}
+
+/* Login graphic size/position fix: bigger, vertically centred, badges attached */
+.login-main{flex:1 1 auto;margin-top:0;align-items:center;min-height:0}
+.login-art{align-self:center;width:100%;max-width:640px;margin-inline:auto}
+.login-art>svg{width:100%;height:auto;max-height:min(500px,60vh)}
+.orbit-badge{top:15%;right:13%}
+.orbit-node.n1{top:4%;right:40%}
+.orbit-node.n2{top:54%;right:1%}
+.orbit-node.n3{top:74%;right:16%}
+@media(max-width:1250px){.login-art>svg{max-height:min(400px,55vh)}.orbit-badge{top:14%;right:11%}}
+@media(max-width:1050px){.login-art{display:none}}
+@media(prefers-reduced-motion:reduce){.orbit-badge,.orbit-node,.login-art>svg{animation:none!important}}
+.login-hero{margin-top:16px}
+.login-hero h1{font-size:clamp(36px,3.6vw,52px)}
+.login-art{transform:translateY(-58px)}
+.login-pill{min-height:38px;padding:7px 11px}
+#loginModuleDesc{min-height:42px}
+@media(max-width:1250px){.login-art{transform:translateY(-48px)}}
 </style></head><body>
 
 <section id="login"><div class="login-wrap">
@@ -416,7 +434,7 @@ img,svg{max-width:100%}
     <g><circle cx="468" cy="205" r="24" fill="#c98d64"/><path d="M434 310 q8-82 34-82 t34 82Z" fill="#dff5e8"/><rect x="420" y="240" width="42" height="54" rx="5" fill="#fff" stroke="#2fbf8f" stroke-width="3"/><path d="M430 256h22M430 270h22" stroke="#087f4f" stroke-width="4" stroke-linecap="round"/></g>
     <g><rect x="238" y="300" width="96" height="14" rx="7" fill="#2fbf8f"/><path d="M258 314v28M314 314v28" stroke="#bff5dc" stroke-width="7" stroke-linecap="round"/></g>
     <g><circle cx="492" cy="118" r="27" fill="#1668dc"/><path d="M480 118l9 9 17-19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
-    <g filter="url(#softShadow)"><rect x="12" y="106" width="142" height="60" rx="15" fill="#fff"/><text x="83" y="134" text-anchor="middle" fill="#0b2e24" font-size="19" font-weight="850">350+ Students</text><text x="83" y="155" text-anchor="middle" fill="#5b7268" font-size="11.5" font-weight="600">Nursery to 12th</text></g>
+    <g filter="url(#softShadow)"><rect x="0" y="8" width="178" height="76" rx="17" fill="#fff"/><text x="89" y="42" text-anchor="middle" fill="#0b2e24" font-size="24" font-weight="850">350+ Students</text><text x="89" y="67" text-anchor="middle" fill="#5b7268" font-size="14" font-weight="650">Nursery to 12th</text></g>
    </svg></div>
   </div>
   <div class="login-foot">Free quality education since 2012 • As-Siraat Serving Humanity</div>
